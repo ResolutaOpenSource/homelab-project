@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Homelab</string>
+    <string name="app_name">RackPocket</string>
     
     <!-- General -->
     <string name="loading">Caricamento...</string>
@@ -206,7 +206,7 @@
     <string name="security_disable_confirm">Disattivare la Sicurezza?</string>
     <string name="security_disable_message">Il PIN e le impostazioni biometriche verranno rimossi. Chiunque potrà accedere all\'app.</string>
     <string name="security_pin_mismatch">I PIN non corrispondono. Riprova.</string>
-    <string name="biometric_reason">Sblocca Homelab</string>
+    <string name="biometric_reason">Sblocca RackPocket</string>
     <string name="security_new_pin">Nuovo PIN</string>
     <string name="security_new_pin_desc">Inserisci il nuovo PIN a 6 cifre</string>
     <string name="security_current_pin">PIN Attuale</string>

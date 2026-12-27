@@ -1,4 +1,4 @@
-# 🏠 Homelab Dashboard
+# 🏠 RackPocket — Homelab Dashboard
 
 A premium, fully native dual-platform solution for monitoring and managing your personal Homelab ecosystem. This project features two distinct, purpose-built native applications sharing the same design soul but optimized for their respective platforms.
 
@@ -46,7 +46,7 @@ Built with **Kotlin** and **Jetpack Compose**, following the **Material Expressi
 ---
 
 ## 🙏 Credits
-This repository is a fork of **[JohnnWi/homelab-project](https://github.com/JohnnWi/homelab-project)**. All credit for the original idea, design and both native apps goes to its creator, **[JohnnWi](https://github.com/JohnnWi)**. If you like this project, please star and support the original repository.
+**RackPocket** is a fork of **[JohnnWi/homelab-project](https://github.com/JohnnWi/homelab-project)**. All credit for the original idea, design and both native apps goes to its creator, **[JohnnWi](https://github.com/JohnnWi)**. If you like this project, please star and support the original repository.
 
 ### What this fork adds
 - **Multiple Portainer instances**: save several Portainer servers (home, VPS, remote sites) and switch between them from the Portainer dashboard. Each instance keeps its own URL, API key, optional name and fallback URL.
