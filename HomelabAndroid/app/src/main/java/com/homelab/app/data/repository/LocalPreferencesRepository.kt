@@ -33,7 +33,8 @@ enum class LanguageMode(val code: String, val flag: String) {
     ENGLISH("en", "🇬🇧"),
     FRENCH("fr", "🇫🇷"),
     SPANISH("es", "🇪🇸"),
-    GERMAN("de", "🇩🇪");
+    GERMAN("de", "🇩🇪"),
+    PORTUGUESE_BR("pt-BR", "🇧🇷");
 
     companion object {
         fun fromCode(code: String?): LanguageMode {

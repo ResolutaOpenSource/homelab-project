@@ -311,6 +311,12 @@ extension Translations {
         onboardingWelcomeDesc: "Your digital home, organized and simple.",
         onboardingAskPin: "Do you want to set a lock code to protect the app?",
         onboardingAskPinYes: "Yes, set a code",
-        onboardingAskPinNo: "No, skip for now"
+        onboardingAskPinNo: "No, skip for now",
+
+        // Portainer multi-instance
+        portainerInstances: "Instances",
+        portainerAddInstance: "Add Portainer",
+        portainerRemoveInstance: "Remove this instance",
+        loginNameOptional: "Name (optional)"
     )
 }

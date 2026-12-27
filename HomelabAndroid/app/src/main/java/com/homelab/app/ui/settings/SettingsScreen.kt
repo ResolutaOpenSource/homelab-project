@@ -176,20 +176,24 @@ fun SettingsScreen(
                     
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                     ) {
                         com.homelab.app.data.repository.LanguageMode.entries.forEach { lang ->
                             val isSelected = languageMode == lang
                             Surface(
                                 shape = CircleShape,
                                 color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-                                modifier = Modifier.size(56.dp),
+                                // Share the row width so every flag fits on narrow phones, capped at the original 56.dp
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .widthIn(max = 56.dp)
+                                    .aspectRatio(1f),
                                 onClick = { viewModel.setLanguageMode(lang) }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
                                         text = lang.flag,
-                                        style = MaterialTheme.typography.headlineMedium,
+                                        style = MaterialTheme.typography.titleLarge,
                                         modifier = if (!isSelected) Modifier.alpha(0.5f) else Modifier
                                     )
                                 }

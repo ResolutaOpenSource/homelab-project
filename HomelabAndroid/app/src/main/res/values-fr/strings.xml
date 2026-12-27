@@ -221,4 +221,10 @@
     <string name="onboarding_ask_pin">Voulez-vous définir un code de verrouillage pour protéger l\'application ?</string>
     <string name="onboarding_ask_pin_yes">Oui, définir un code</string>
     <string name="onboarding_ask_pin_no">Non, ignorer pour l\'instant</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instances</string>
+    <string name="portainer_add_instance">Ajouter un Portainer</string>
+    <string name="portainer_remove_instance">Supprimer cette instance</string>
+    <string name="login_name_optional">Nom (facultatif)</string>
 </resources>

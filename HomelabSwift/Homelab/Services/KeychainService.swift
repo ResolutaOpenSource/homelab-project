@@ -5,6 +5,7 @@ enum KeychainService {
     private static let service = "com.homelab.homelab.services"
     private static let account = "homelab_user"
     private static let pinAccount = "homelab_pin"
+    private static let portainerInstancesAccount = "homelab_portainer_instances"
 
     static func saveConnections(_ connections: [ServiceType: ServiceConnection]) {
         guard let data = try? JSONEncoder().encode(connections) else { return }
@@ -50,6 +51,50 @@ enum KeychainService {
             kSecAttrAccount as String: account
         ]
         SecItemDelete(query as CFDictionary)
+
+        let instancesQuery: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: portainerInstancesAccount
+        ]
+        SecItemDelete(instancesQuery as CFDictionary)
+    }
+
+    // MARK: - Portainer Instances (all saved Portainer connections, active one included)
+
+    static func savePortainerInstances(_ instances: [ServiceConnection]) {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: portainerInstancesAccount
+        ]
+        SecItemDelete(query as CFDictionary)
+
+        guard !instances.isEmpty, let data = try? JSONEncoder().encode(instances) else { return }
+
+        var addQuery = query
+        addQuery[kSecValueData as String] = data
+        SecItemAdd(addQuery as CFDictionary, nil)
+    }
+
+    static func loadPortainerInstances() -> [ServiceConnection] {
+        let query: [String: Any] = [
+            kSecClass as String: kSecClassGenericPassword,
+            kSecAttrService as String: service,
+            kSecAttrAccount as String: portainerInstancesAccount,
+            kSecReturnData as String: true,
+            kSecMatchLimit as String: kSecMatchLimitOne
+        ]
+
+        var result: AnyObject?
+        let status = SecItemCopyMatching(query as CFDictionary, &result)
+
+        guard status == errSecSuccess,
+              let data = result as? Data,
+              let instances = try? JSONDecoder().decode([ServiceConnection].self, from: data)
+        else { return [] }
+
+        return instances
     }
 
     // MARK: - PIN Storage

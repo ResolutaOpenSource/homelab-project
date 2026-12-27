@@ -311,6 +311,12 @@ extension Translations {
         onboardingWelcomeDesc: "La tua casa digitale, organizzata e semplice.",
         onboardingAskPin: "Vuoi impostare un codice di sblocco per proteggere l'app?",
         onboardingAskPinYes: "Sì, imposta un codice",
-        onboardingAskPinNo: "No, salta per ora"
+        onboardingAskPinNo: "No, salta per ora",
+
+        // Portainer multi-instance
+        portainerInstances: "Istanze",
+        portainerAddInstance: "Aggiungi Portainer",
+        portainerRemoveInstance: "Rimuovi questa istanza",
+        loginNameOptional: "Nome (opzionale)"
     )
 }

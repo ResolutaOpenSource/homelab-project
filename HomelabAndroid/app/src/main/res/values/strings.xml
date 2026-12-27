@@ -256,4 +256,10 @@
     <string name="onboarding_ask_pin_yes">Yes, set a code</string>
     <string name="onboarding_ask_pin_no">No, skip for now</string>
     <string name="onboarding_welcome_button">Continue</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instances</string>
+    <string name="portainer_add_instance">Add Portainer</string>
+    <string name="portainer_remove_instance">Remove this instance</string>
+    <string name="login_name_optional">Name (optional)</string>
 </resources>

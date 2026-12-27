@@ -742,6 +742,7 @@ private struct BookmarksReorderView: View {
         case .fr: return "Categorie"
         case .es: return "Categoría"
         case .de: return "Kategorie"
+        case .ptBR: return "Categoria"
         case .en: return "Category"
         }
     }
@@ -752,6 +753,7 @@ private struct BookmarksReorderView: View {
         case .fr: return "Favori"
         case .es: return "Marcador"
         case .de: return "Lesezeichen"
+        case .ptBR: return "Favorito"
         case .en: return "Bookmark"
         }
     }

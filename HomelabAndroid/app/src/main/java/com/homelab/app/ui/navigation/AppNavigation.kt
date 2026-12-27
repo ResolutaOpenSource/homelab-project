@@ -164,7 +164,8 @@ fun AppNavigation() {
                     onNavigateBack = { navController.popBackStack() },
                     onNavigateToContainers = { endpointId ->
                         navController.navigate("portainer/containers/$endpointId")
-                    }
+                    },
+                    onNavigateToAddInstance = { navController.navigate("login/PORTAINER") }
                 )
             }
 

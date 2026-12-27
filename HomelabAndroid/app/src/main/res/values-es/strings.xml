@@ -221,4 +221,10 @@
     <string name="onboarding_ask_pin">¿Deseas configurar un código de bloqueo para proteger la aplicación?</string>
     <string name="onboarding_ask_pin_yes">Sí, configurar código</string>
     <string name="onboarding_ask_pin_no">No, omitir por ahora</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instancias</string>
+    <string name="portainer_add_instance">Añadir Portainer</string>
+    <string name="portainer_remove_instance">Eliminar esta instancia</string>
+    <string name="login_name_optional">Nombre (opcional)</string>
 </resources>

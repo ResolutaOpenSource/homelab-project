@@ -350,6 +350,12 @@ struct Translations {
     let onboardingAskPin: String
     let onboardingAskPinYes: String
     let onboardingAskPinNo: String
+
+    // Portainer multi-instance
+    let portainerInstances: String
+    let portainerAddInstance: String
+    let portainerRemoveInstance: String
+    let loginNameOptional: String
 }
 
 // MARK: - Factory
@@ -362,6 +368,7 @@ extension Translations {
         case .fr: return .french
         case .es: return .spanish
         case .de: return .german
+        case .ptBR: return .portugueseBR
         }
     }
 }

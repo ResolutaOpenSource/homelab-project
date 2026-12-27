@@ -48,6 +48,7 @@ fun ServiceLoginScreen(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var apiKey by remember { mutableStateOf("") }
+    var instanceName by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -200,7 +201,8 @@ fun ServiceLoginScreen(
                     url = url,
                     username = username,
                     password = password,
-                    apiKey = apiKey
+                    apiKey = apiKey,
+                    name = instanceName
                 )
             }
 
@@ -218,6 +220,18 @@ fun ServiceLoginScreen(
             )
 
             if (serviceType == ServiceType.PORTAINER) {
+                // Optional label to tell several Portainer instances apart
+                OutlinedTextField(
+                    value = instanceName,
+                    onValueChange = { instanceName = it },
+                    label = { Text(stringResource(R.string.login_name_optional)) },
+                    leadingIcon = { Icon(Icons.Default.Badge, null) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp),
+                    shape = RoundedCornerShape(14.dp)
+                )
+
                 // API Key for Portainer
                 OutlinedTextField(
                     value = apiKey,

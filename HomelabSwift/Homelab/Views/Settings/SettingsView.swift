@@ -157,7 +157,7 @@ struct SettingsView: View {
                 .foregroundStyle(AppTheme.accent)
                 .padding(.leading, 8)
 
-            HStack(spacing: 20) {
+            HStack(spacing: 8) {
                 ForEach(Language.allCases, id: \.self) { lang in
                     Button {
                         settingsStore.language = lang
@@ -166,7 +166,9 @@ struct SettingsView: View {
                     } label: {
                         Text(lang.flagEmoji)
                             .font(.system(size: 32))
-                            .frame(width: 56, height: 56)
+                            .minimumScaleFactor(0.5)
+                            .frame(maxWidth: 56, maxHeight: 56)
+                            .aspectRatio(1, contentMode: .fit)
                             .background(settingsStore.language == lang ? AppTheme.accent.opacity(0.2) : Color(.tertiarySystemFill))
                             .clipShape(Circle())
                             .opacity(settingsStore.language == lang ? 1.0 : 0.5)

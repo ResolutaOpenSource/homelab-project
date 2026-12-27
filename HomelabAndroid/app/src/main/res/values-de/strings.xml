@@ -221,4 +221,10 @@
     <string name="onboarding_ask_pin">Möchten Sie einen Sperrcode festlegen, um die App zu schützen?</string>
     <string name="onboarding_ask_pin_yes">Ja, Code festlegen</string>
     <string name="onboarding_ask_pin_no">Nein, vorerst überspringen</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instanzen</string>
+    <string name="portainer_add_instance">Portainer hinzufügen</string>
+    <string name="portainer_remove_instance">Diese Instanz entfernen</string>
+    <string name="login_name_optional">Name (optional)</string>
 </resources>

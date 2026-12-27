@@ -253,4 +253,10 @@
     <string name="onboarding_ask_pin">Vuoi impostare un codice di sblocco per proteggere l\'app?</string>
     <string name="onboarding_ask_pin_yes">Sì, imposta un codice</string>
     <string name="onboarding_ask_pin_no">No, salta per ora</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Istanze</string>
+    <string name="portainer_add_instance">Aggiungi Portainer</string>
+    <string name="portainer_remove_instance">Rimuovi questa istanza</string>
+    <string name="login_name_optional">Nome (opzionale)</string>
 </resources>

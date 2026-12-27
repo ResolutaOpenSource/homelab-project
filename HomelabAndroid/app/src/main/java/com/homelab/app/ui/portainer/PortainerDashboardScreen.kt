@@ -47,6 +47,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 fun PortainerDashboardScreen(
     onNavigateBack: () -> Unit,
     onNavigateToContainers: (endpointId: Int) -> Unit,
+    onNavigateToAddInstance: () -> Unit,
     viewModel: PortainerViewModel = hiltViewModel()
 ) {
     val haptic = LocalHapticFeedback.current
@@ -55,6 +56,10 @@ fun PortainerDashboardScreen(
     val containers by viewModel.containers.collectAsStateWithLifecycle()
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
     val error by viewModel.error.collectAsStateWithLifecycle()
+    val instances by viewModel.instances.collectAsStateWithLifecycle()
+    val activeInstanceId by viewModel.activeInstanceId.collectAsStateWithLifecycle()
+    val activeInstance = instances.firstOrNull { it.instanceId == activeInstanceId }
+    var showInstanceMenu by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.fetchAll()
@@ -63,7 +68,20 @@ fun PortainerDashboardScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(R.string.service_portainer), fontWeight = FontWeight.Bold) },
+                title = {
+                    Column {
+                        Text(stringResource(R.string.service_portainer), fontWeight = FontWeight.Bold)
+                        if (instances.size > 1 && activeInstance != null) {
+                            Text(
+                                text = activeInstance.displayLabel,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis
+                            )
+                        }
+                    }
+                },
                 navigationIcon = {
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
@@ -73,6 +91,74 @@ fun PortainerDashboardScreen(
                     }
                 },
                 actions = {
+                    Box {
+                        IconButton(onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            showInstanceMenu = true
+                        }) {
+                            Icon(Icons.Default.Dns, contentDescription = stringResource(R.string.portainer_instances))
+                        }
+                        DropdownMenu(
+                            expanded = showInstanceMenu,
+                            onDismissRequest = { showInstanceMenu = false }
+                        ) {
+                            instances.forEach { instance ->
+                                val isActive = instance.instanceId == activeInstanceId
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            text = instance.displayLabel,
+                                            fontWeight = if (isActive) FontWeight.Bold else FontWeight.Normal,
+                                            maxLines = 1,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    },
+                                    leadingIcon = {
+                                        if (isActive) {
+                                            Icon(Icons.Default.Check, contentDescription = null, tint = ServiceType.PORTAINER.primaryColor)
+                                        } else {
+                                            Spacer(modifier = Modifier.size(24.dp))
+                                        }
+                                    },
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        showInstanceMenu = false
+                                        viewModel.switchInstance(instance.instanceId)
+                                    }
+                                )
+                            }
+                            HorizontalDivider()
+                            DropdownMenuItem(
+                                text = { Text(stringResource(R.string.portainer_add_instance)) },
+                                leadingIcon = { Icon(Icons.Default.Add, contentDescription = null) },
+                                onClick = {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    showInstanceMenu = false
+                                    onNavigateToAddInstance()
+                                }
+                            )
+                            if (activeInstanceId != null) {
+                                DropdownMenuItem(
+                                    text = {
+                                        Text(
+                                            stringResource(R.string.portainer_remove_instance),
+                                            color = MaterialTheme.colorScheme.error
+                                        )
+                                    },
+                                    leadingIcon = {
+                                        Icon(Icons.Default.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error)
+                                    },
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                        showInstanceMenu = false
+                                        val wasLast = instances.size <= 1
+                                        activeInstanceId?.let { viewModel.removeInstance(it) }
+                                        if (wasLast) onNavigateBack()
+                                    }
+                                )
+                            }
+                        }
+                    }
                     IconButton(onClick = {
                         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         viewModel.fetchAll()
@@ -85,11 +171,11 @@ fun PortainerDashboardScreen(
         containerColor = MaterialTheme.colorScheme.background
     ) { paddingValues ->
         if (isLoading && containers.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.fillMaxSize().padding(paddingValues), contentAlignment = Alignment.Center) {
                 CircularProgressIndicator()
             }
         } else if (error != null && endpoints.isEmpty()) {
-            Box(modifier = Modifier.fillMaxSize().padding(24.dp), contentAlignment = Alignment.Center) {
+            Box(modifier = Modifier.fillMaxSize().padding(paddingValues).padding(24.dp), contentAlignment = Alignment.Center) {
                 Text(
                     text = error ?: stringResource(R.string.error_unknown),
                     color = MaterialTheme.colorScheme.error,
