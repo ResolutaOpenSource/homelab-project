@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Homelab</string>
+    <string name="app_name">RackPocket</string>
     
     <!-- General -->
     <string name="loading">Loading...</string>
@@ -47,7 +47,7 @@
     <!-- Settings Screen -->
     <string name="settings_title">Settings</string>
     <string name="settings_support_title">Support the Project ❤️</string>
-    <string name="settings_support_desc">This companion app is proudly Open Source and developed in my free time. If you found it useful, I gladly accept donations (any crypto on EVM chain is fine) at the following address:</string>
+    <string name="settings_support_desc">This app is open source and maintained in our free time. If you find it useful, you can support its development.</string>
     <string name="settings_theme_label">THEME</string>
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
@@ -206,13 +206,13 @@
     <string name="security_disable_confirm">Disable Security?</string>
     <string name="security_disable_message">Your PIN and biometric settings will be removed. Anyone can access the app.</string>
     <string name="security_pin_mismatch">PINs don\'t match. Try again.</string>
-    <string name="biometric_reason">Unlock Homelab</string>
+    <string name="biometric_reason">Unlock RackPocket</string>
     <string name="security_new_pin">New PIN</string>
     <string name="security_new_pin_desc">Enter your new 6-digit PIN</string>
     <string name="security_current_pin">Current PIN</string>
     <string name="security_current_pin_desc">Enter your current PIN to continue</string>
     <string name="security_not_configured">No PIN configured</string>
-    <string name="security_biometric_reason">Unlock Homelab</string>
+    <string name="security_biometric_reason">Unlock RackPocket</string>
     <string name="security_skip">Skip for now</string>
     <string name="action_resume">Continue</string>
 
@@ -256,4 +256,49 @@
     <string name="onboarding_ask_pin_yes">Yes, set a code</string>
     <string name="onboarding_ask_pin_no">No, skip for now</string>
     <string name="onboarding_welcome_button">Continue</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instances</string>
+    <string name="portainer_add_instance">Add Portainer</string>
+    <string name="portainer_remove_instance">Remove this instance</string>
+    <string name="login_name_optional">Name (optional)</string>
+
+    <!-- Previously hardcoded texts -->
+    <string name="login_subtitle">Connect to your instance</string>
+    <string name="login_url_label">Instance URL</string>
+    <string name="login_hint_portainer">Create an access token in Portainer under My account → Access tokens.</string>
+    <string name="login_hint_pihole">Use the API token found in Settings → API / Web interface.</string>
+    <string name="login_hint_gitea">If 2FA is enabled, use an app token instead of your password.</string>
+    <string name="error_beszel_load">Could not load Beszel servers</string>
+    <string name="error_beszel_system_details">Could not load system details</string>
+    <string name="error_pihole_load">Could not load Pi-hole data</string>
+    <string name="error_pihole_toggle">Could not change the blocking status</string>
+    <string name="error_pihole_domains">Could not load domains</string>
+    <string name="error_pihole_add_domain">Could not add the domain</string>
+    <string name="error_pihole_remove_domain">Could not remove the domain</string>
+    <string name="error_portainer_load">Could not load Portainer</string>
+    <string name="error_portainer_containers">Could not load containers</string>
+    <string name="error_portainer_action">Could not perform the action</string>
+    <string name="error_portainer_details">Could not load details</string>
+    <string name="error_portainer_logs">Could not fetch the logs.</string>
+    <string name="error_gitea_repo_unavailable">Could not load the repository.</string>
+    <string name="error_gitea_repo">Error loading the repository</string>
+    <string name="error_gitea_file_load">Could not load files</string>
+    <string name="error_gitea_file_open">Could not open the file</string>
+    <string name="error_gitea_commits">Could not load commits</string>
+    <string name="error_gitea_issues">Could not load issues</string>
+    <string name="error_gitea_branches">Could not load branches</string>
+    <string name="error_gitea_profile">Could not fetch the user profile.</string>
+    <string name="error_gitea_connection">Could not connect to Gitea</string>
+    <string name="notif_channel_critical">Critical alerts</string>
+    <string name="notif_channel_critical_desc">Notifications for servers that are down or crashed</string>
+    <string name="notif_channel_info">General information</string>
+    <string name="notif_channel_info_desc">Background status updates</string>
+    <string name="bookmark_toggle_view">Switch view</string>
+    <string name="clear">Clear</string>
+    <string name="biometric_unlock">Biometric unlock</string>
+    <string name="gitea_preview_truncated">(Preview truncated…)</string>
+    <string name="error_portainer_invalid_api_key">Invalid API key. Check the key and try again.</string>
+    <string name="portainer_remove_instance_confirm_title">Remove %s?</string>
+    <string name="portainer_remove_instance_confirm_desc">The saved address and API key of this instance will be deleted from the app.</string>
 </resources>

@@ -5,7 +5,13 @@ import SwiftUI
 struct PortainerDashboard: View {
     @Environment(ServicesStore.self) private var servicesStore
     @Environment(Localizer.self) private var localizer
+    @Environment(\.dismiss) private var dismiss
 
+    @State private var showAddInstance = false
+    @State private var instancePendingRemoval: ServiceConnection?
+    /// Bumped whenever the active instance changes, so a response that was still
+    /// in flight for the previous instance is discarded instead of shown.
+    @State private var loadGeneration = 0
     @State private var endpoints: [PortainerEndpoint] = []
     @State private var selectedEndpoint: PortainerEndpoint?
     @State private var containers: [PortainerContainer] = []
@@ -67,7 +73,78 @@ struct PortainerDashboard: View {
                 ContainerDetailView(endpointId: epId, containerId: containerId)
             }
         }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                instancesMenu
+            }
+        }
+        .sheet(isPresented: $showAddInstance) {
+            ServiceLoginView(serviceType: .portainer)
+        }
+        .alert(
+            String(format: localizer.t.portainerRemoveConfirmTitle, instancePendingRemoval?.displayLabel ?? ""),
+            isPresented: Binding(
+                get: { instancePendingRemoval != nil },
+                set: { if !$0 { instancePendingRemoval = nil } }
+            )
+        ) {
+            Button(localizer.t.cancel, role: .cancel) { }
+            Button(localizer.t.delete, role: .destructive) {
+                if let instance = instancePendingRemoval {
+                    HapticManager.medium()
+                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                }
+            }
+        } message: {
+            Text(localizer.t.portainerRemoveConfirmMessage)
+        }
+        .onChange(of: servicesStore.activePortainerInstanceId) { _, newId in
+            if newId == nil {
+                // Last instance removed: nothing left to show.
+                dismiss()
+            } else {
+                Task { await reloadForInstanceChange() }
+            }
+        }
         .task { await fetchAll() }
+    }
+
+    // MARK: - Instances Menu
+
+    private var instancesMenu: some View {
+        Menu {
+            Section(localizer.t.portainerInstances) {
+                ForEach(servicesStore.portainerInstances, id: \.instanceId) { instance in
+                    Button {
+                        HapticManager.light()
+                        Task { await servicesStore.switchPortainerInstance(instance.instanceId) }
+                    } label: {
+                        if instance.instanceId == servicesStore.activePortainerInstanceId {
+                            Label(instance.displayLabel, systemImage: "checkmark")
+                        } else {
+                            Text(instance.displayLabel)
+                        }
+                    }
+                }
+            }
+
+            Button {
+                showAddInstance = true
+            } label: {
+                Label(localizer.t.portainerAddInstance, systemImage: "plus")
+            }
+
+            if let activeId = servicesStore.activePortainerInstanceId {
+                Button(role: .destructive) {
+                    instancePendingRemoval = servicesStore.portainerInstances.first { $0.instanceId == activeId }
+                } label: {
+                    Label(localizer.t.portainerRemoveInstance, systemImage: "trash")
+                }
+            }
+        } label: {
+            Image(systemName: "arrow.left.arrow.right")
+        }
+        .accessibilityLabel(localizer.t.portainerInstances)
     }
 
     // MARK: - Endpoint Picker
@@ -287,27 +364,50 @@ struct PortainerDashboard: View {
 
     // MARK: - Data Fetching
 
+    /// The active Portainer instance changed: endpoint ids and containers from the
+    /// previous instance are meaningless, so drop them before loading again.
+    private func reloadForInstanceChange() async {
+        loadGeneration += 1
+        endpoints = []
+        selectedEndpoint = nil
+        containers = []
+        error = nil
+        await fetchAll()
+    }
+
     private func fetchAll() async {
+        let generation = loadGeneration
         isLoading = true
         error = nil
-        defer { isLoading = false }
+        defer {
+            if generation == loadGeneration { isLoading = false }
+        }
 
         do {
-            endpoints = try await servicesStore.portainerClient.getEndpoints()
-            if selectedEndpoint == nil, let first = endpoints.first {
-                selectedEndpoint = first
+            let fetched = try await servicesStore.portainerClient.getEndpoints()
+            guard generation == loadGeneration else { return }
+            endpoints = fetched
+            if let current = selectedEndpoint, let refreshed = fetched.first(where: { $0.Id == current.Id }) {
+                selectedEndpoint = refreshed
+            } else {
+                selectedEndpoint = fetched.first
             }
             await fetchContainers()
         } catch {
+            guard generation == loadGeneration else { return }
             self.error = error
         }
     }
 
     private func fetchContainers() async {
         guard let ep = selectedEndpoint else { return }
+        let generation = loadGeneration
         do {
-            containers = try await servicesStore.portainerClient.getContainers(endpointId: ep.Id)
+            let fetched = try await servicesStore.portainerClient.getContainers(endpointId: ep.Id)
+            guard generation == loadGeneration else { return }
+            containers = fetched
         } catch {
+            guard generation == loadGeneration else { return }
             // Keep existing containers if we have them, only show error on first load
             if containers.isEmpty {
                 self.error = error

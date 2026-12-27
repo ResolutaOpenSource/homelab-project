@@ -83,13 +83,13 @@ fun BookmarksScreen(
                 ),
                 actions = {
                     FilledTonalIconButton(onClick = { isGridView = !isGridView }) {
-                        Icon(if (isGridView) Icons.Default.ViewList else Icons.Default.GridView, contentDescription = "Toggle View")
+                        Icon(if (isGridView) Icons.Default.ViewList else Icons.Default.GridView, contentDescription = stringResource(R.string.bookmark_toggle_view))
                     }
                     FilledTonalIconButton(
                         onClick = { showReorderDialog = true },
                         enabled = uiState.categories.isNotEmpty()
                     ) {
-                        Icon(Icons.Default.SwapVert, contentDescription = "Reorder")
+                        Icon(Icons.Default.SwapVert, contentDescription = stringResource(R.string.bookmark_reorder))
                     }
                     FilledTonalIconButton(onClick = {
                         categoryToEdit = null
@@ -133,7 +133,7 @@ fun BookmarksScreen(
                 trailingIcon = {
                     if (searchQuery.isNotEmpty()) {
                         IconButton(onClick = { searchQuery = "" }) {
-                            Icon(Icons.Default.Clear, contentDescription = "Clear", modifier = Modifier.size(20.dp))
+                            Icon(Icons.Default.Clear, contentDescription = stringResource(R.string.clear), modifier = Modifier.size(20.dp))
                         }
                     }
                 },
@@ -447,10 +447,10 @@ fun CategoryHeader(
 
             Row {
                 IconButton(onClick = onAddBookmark, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Default.Add, contentDescription = "Add Bookmark", modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.Add, contentDescription = stringResource(R.string.bookmark_add), modifier = Modifier.size(20.dp))
                 }
                 IconButton(onClick = onEdit, modifier = Modifier.size(36.dp)) {
-                    Icon(Icons.Default.MoreVert, contentDescription = "Edit Category", modifier = Modifier.size(20.dp))
+                    Icon(Icons.Default.MoreVert, contentDescription = stringResource(R.string.category_edit), modifier = Modifier.size(20.dp))
                 }
             }
         }
@@ -615,7 +615,7 @@ fun BookmarkListCard(
         IconButton(onClick = onEdit, modifier = Modifier.size(32.dp)) {
             Icon(
                 Icons.Default.MoreVert,
-                contentDescription = "Edit",
+                contentDescription = stringResource(R.string.bookmark_edit),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(18.dp)
             )
@@ -647,7 +647,7 @@ fun BookmarkGridCard(
             IconButton(onClick = onEdit, modifier = Modifier.size(28.dp)) {
                 Icon(
                     Icons.Default.MoreVert,
-                    contentDescription = "Edit",
+                    contentDescription = stringResource(R.string.bookmark_edit),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                     modifier = Modifier.size(14.dp)
                 )

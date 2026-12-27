@@ -12,10 +12,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 @HiltViewModel
 class ContainerDetailViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: PortainerRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -86,7 +91,7 @@ class ContainerDetailViewModel @Inject constructor(
                     _composeFile.value = null
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento dettagli"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_portainer_details)
             } finally {
                 _isLoading.value = false
             }
@@ -108,7 +113,7 @@ class ContainerDetailViewModel @Inject constructor(
             try {
                 _logs.value = repository.getContainerLogs(endpointId, containerId, tail = 100)
             } catch (e: Exception) {
-                _logs.value = "Impossibile recuperare i log."
+                _logs.value = context.localizedString(R.string.error_portainer_logs)
             }
         }
     }

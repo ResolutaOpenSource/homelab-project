@@ -14,6 +14,7 @@ struct ServiceLoginView: View {
     @State private var username = ""
     @State private var password = ""
     @State private var apiKey = ""
+    @State private var instanceName = ""
     @State private var showPassword = false
     @State private var useApiKeyMode = false
     @State private var isLoading = false
@@ -134,6 +135,12 @@ struct ServiceLoginView: View {
             // Credential fields
             if serviceType == .portainer {
                 InputField(
+                    icon: "tag.fill",
+                    placeholder: localizer.t.loginNameOptional,
+                    text: $instanceName
+                )
+
+                InputField(
                     icon: "key.fill",
                     placeholder: localizer.t.loginApiKey,
                     text: $apiKey,
@@ -248,7 +255,20 @@ struct ServiceLoginView: View {
         switch serviceType {
         case .portainer:
             try await servicesStore.portainerClient.authenticateWithApiKey(url: url, apiKey: apiKey.trimmingCharacters(in: .whitespaces))
-            return ServiceConnection(type: .portainer, url: url, apiKey: apiKey.trimmingCharacters(in: .whitespaces))
+            let candidate = ServiceConnection(type: .portainer, url: url)
+            let trimmedName = instanceName.trimmingCharacters(in: .whitespaces)
+            // Same URL as a saved instance: update it instead of adding a duplicate.
+            let existing = servicesStore.portainerInstances.first {
+                $0.url.caseInsensitiveCompare(candidate.url) == .orderedSame
+            }
+            return ServiceConnection(
+                type: .portainer,
+                url: url,
+                apiKey: apiKey.trimmingCharacters(in: .whitespaces),
+                fallbackUrl: existing?.fallbackUrl,
+                instanceId: existing?.instanceId ?? UUID().uuidString,
+                name: trimmedName.isEmpty ? existing?.name : trimmedName
+            )
 
         case .pihole:
             let sid = try await servicesStore.piholeClient.authenticate(url: url, password: password)

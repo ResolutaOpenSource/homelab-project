@@ -9,10 +9,15 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 @HiltViewModel
 class BeszelViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: BeszelRepository
 ) : ViewModel() {
 
@@ -38,7 +43,7 @@ class BeszelViewModel @Inject constructor(
             try {
                 _systems.value = repository.getSystems()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento server Beszel"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_beszel_load)
             } finally {
                 _isLoading.value = false
             }
@@ -63,7 +68,7 @@ class BeszelViewModel @Inject constructor(
                     // Log or ignore non-critical records failure
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento dettagli sistema"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_beszel_system_details)
             } finally {
                 _isLoading.value = false
             }

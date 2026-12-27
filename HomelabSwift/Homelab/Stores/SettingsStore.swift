@@ -103,6 +103,7 @@ final class SettingsStore {
 
 enum Language: String, CaseIterable, Codable {
     case it, en, fr, es, de
+    case ptBR = "pt-BR"
 
     var displayName: String {
         switch self {
@@ -111,6 +112,7 @@ enum Language: String, CaseIterable, Codable {
         case .fr: return "Français"
         case .es: return "Español"
         case .de: return "Deutsch"
+        case .ptBR: return "Português (Brasil)"
         }
     }
 
@@ -121,6 +123,7 @@ enum Language: String, CaseIterable, Codable {
         case .fr: return "🇫🇷"
         case .es: return "🇪🇸"
         case .de: return "🇩🇪"
+        case .ptBR: return "🇧🇷"
         }
     }
 }

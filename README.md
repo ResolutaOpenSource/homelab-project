@@ -1,4 +1,4 @@
-# 🏠 Homelab Dashboard
+# 🏠 RackPocket — Homelab Dashboard
 
 A premium, fully native dual-platform solution for monitoring and managing your personal Homelab ecosystem. This project features two distinct, purpose-built native applications sharing the same design soul but optimized for their respective platforms.
 
@@ -45,11 +45,20 @@ Built with **Kotlin** and **Jetpack Compose**, following the **Material Expressi
 
 ---
 
-## 👨‍🎓 Project & Author
-This project is a solo endeavor developed by a single **University Student**. It was born from the need for a beautiful, unified way to manage home servers without sacrificing the performance and "feel" of native development.
+## 🙏 Credits
+**RackPocket** is a fork of **[JohnnWi/homelab-project](https://github.com/JohnnWi/homelab-project)**. All credit for the original idea, design and both native apps goes to its creator, **[JohnnWi](https://github.com/JohnnWi)**. If you like this project, please star and support the original repository.
 
-### ☕ Support the Project
-If you find this dashboard useful, consider supporting my studies with a donation. Every bit helps!
+### What this fork adds
+- **Multiple Portainer instances**: save several Portainer servers (home, VPS, remote sites) and switch between them from the Portainer dashboard. Each instance keeps its own URL, API key, optional name and fallback URL.
+- **Brazilian Portuguese (pt-BR)** localization on both iOS and Android.
+
+---
+
+## 👨‍🎓 Project & Author
+The original project is a solo endeavor developed by a single **University Student**. It was born from the need for a beautiful, unified way to manage home servers without sacrificing the performance and "feel" of native development.
+
+### ☕ Support the Original Author
+The wallet below belongs to the original author. If you find this dashboard useful, consider supporting their studies with a donation. Every bit helps!
 
 **EVM Wallet (Ethereum, BSC, Polygon, etc.):**
 `0x649641868e6876c2c1f04584a95679e01c1aaf0d`
@@ -73,7 +82,7 @@ If you find this dashboard useful, consider supporting my studies with a donatio
 ## ✨ Integrated Services
 
 ### 🐳 Portainer
-Monitor your Docker environments in real-time. Peek into container statuses, CPU/Memory usage, and perform quick actions like Start, Stop, or Restart directly from your mobile device.
+Monitor your Docker environments in real-time. Connect one or more Portainer instances (local or external) and switch between them in a tap. Peek into container statuses, CPU/Memory usage, and perform quick actions like Start, Stop, or Restart directly from your mobile device.
 
 ### 🛡️ Pi-hole
 Keep your network clean. View real-time query statistics, see your total blocked domains, and toggle ad-blocking on the fly with customizable timers.
@@ -88,7 +97,7 @@ Manage your code natively. Browse repositories, view contribution heatmaps, read
 
 ## 🌍 Multilingual
 Both apps are fully localized and automatically adapt to your system language. Supported languages include:
-**English 🇺🇸, Italian 🇮🇹, French 🇫🇷, Spanish 🇪🇸, German 🇩🇪.**
+**English 🇺🇸, Italian 🇮🇹, French 🇫🇷, Spanish 🇪🇸, German 🇩🇪, Brazilian Portuguese 🇧🇷.**
 
 ---
 
@@ -99,6 +108,7 @@ Both apps are fully localized and automatically adapt to your system language. S
 ---
 
 ## 📜 Usage & License
+These are the terms set by the original author and they also apply to this fork:
 - ✅ **Authorized**: Personal use, modifications for personal homelab environments, and code contributions/improvements.
 - ❌ **NOT Authorized**: Use of this code in paid applications, apps with subscriptions, or any form of commercial redistribution.
 

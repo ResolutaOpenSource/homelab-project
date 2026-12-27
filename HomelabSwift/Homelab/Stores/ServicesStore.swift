@@ -14,6 +14,11 @@ final class ServicesStore {
     private(set) var pinging: [ServiceType: Bool] = [:]
     private(set) var isTailscaleConnected: Bool = false
 
+    /// Every saved Portainer instance. The active one is `connections[.portainer]`.
+    private(set) var portainerInstances: [ServiceConnection] = []
+
+    var activePortainerInstanceId: String? { connections[.portainer]?.instanceId }
+
     /// Tracks last reachability check time to debounce rapid checks
     private var lastReachabilityCheck: Date?
 
@@ -64,13 +69,28 @@ final class ServicesStore {
         let saved = KeychainService.loadConnections()
         connections = saved
 
+        // Portainer instances: migrate from the single-connection format if needed,
+        // and make sure the active connection is always part of the list.
+        var instances = KeychainService.loadPortainerInstances().filter { $0.type == .portainer }
+        if let active = saved[.portainer] {
+            if let idx = instances.firstIndex(where: { $0.instanceId == active.instanceId }) {
+                instances[idx] = active
+            } else {
+                instances.insert(active, at: 0)
+            }
+        } else if let first = instances.first {
+            // Instances exist but none is active: activate the first one.
+            connections[.portainer] = first
+        }
+        portainerInstances = instances
+
         // Configure API clients
-        for (type, conn) in saved {
+        for (type, conn) in connections {
             await configureClient(for: type, with: conn)
         }
 
         // Set initial reachability to nil (checking)
-        for type in saved.keys {
+        for type in connections.keys {
             reachability[type] = nil
         }
 
@@ -90,6 +110,9 @@ final class ServicesStore {
 
     func connectService(_ connection: ServiceConnection) async {
         connections[connection.type] = connection
+        if connection.type == .portainer {
+            upsertPortainerInstance(connection)
+        }
         await configureClient(for: connection.type, with: connection)
         KeychainService.saveConnections(connections)
         reachability[connection.type] = nil
@@ -98,26 +121,103 @@ final class ServicesStore {
 
     // MARK: - Disconnect (mirrors disconnectService)
 
+    /// For Portainer this removes only the active instance; if other instances
+    /// are saved, the next one becomes active instead of disconnecting the service.
     func disconnectService(_ type: ServiceType) {
+        if type == .portainer, let activeId = connections[.portainer]?.instanceId {
+            portainerInstances.removeAll { $0.instanceId == activeId }
+            KeychainService.savePortainerInstances(portainerInstances)
+
+            if let next = portainerInstances.first {
+                connections[.portainer] = next
+                reachability[.portainer] = nil
+                pinging.removeValue(forKey: .portainer)
+                KeychainService.saveConnections(connections)
+                Task {
+                    // Skip if the active instance changed again in the meantime.
+                    guard self.connections[.portainer]?.instanceId == next.instanceId else { return }
+                    await self.configureClient(for: .portainer, with: next)
+                    await self.checkReachability(for: .portainer)
+                }
+                return
+            }
+        }
+
         connections.removeValue(forKey: type)
         reachability.removeValue(forKey: type)
         pinging.removeValue(forKey: type)
         KeychainService.saveConnections(connections)
     }
 
+    // MARK: - Portainer instances
+
+    /// Makes the saved instance with this id the active Portainer connection.
+    func switchPortainerInstance(_ id: String) async {
+        guard let target = portainerInstances.first(where: { $0.instanceId == id }) else { return }
+        guard connections[.portainer]?.instanceId != id else { return }
+
+        connections[.portainer] = target
+        await configureClient(for: .portainer, with: target)
+        KeychainService.saveConnections(connections)
+        reachability[.portainer] = nil
+        Task { await checkReachability(for: .portainer) }
+    }
+
+    /// Removes a saved instance. If it was the active one, the first remaining
+    /// instance becomes active; with none left, Portainer is disconnected.
+    func removePortainerInstance(_ id: String) async {
+        let wasActive = connections[.portainer]?.instanceId == id
+        portainerInstances.removeAll { $0.instanceId == id }
+        KeychainService.savePortainerInstances(portainerInstances)
+
+        guard wasActive else { return }
+
+        if let next = portainerInstances.first {
+            connections[.portainer] = next
+            await configureClient(for: .portainer, with: next)
+            KeychainService.saveConnections(connections)
+            reachability[.portainer] = nil
+            Task { await checkReachability(for: .portainer) }
+        } else {
+            connections.removeValue(forKey: .portainer)
+            reachability.removeValue(forKey: .portainer)
+            pinging.removeValue(forKey: .portainer)
+            KeychainService.saveConnections(connections)
+        }
+    }
+
+    /// Sets (or clears, when empty) the fallback URL of any saved instance, active or not.
+    func updatePortainerInstanceFallback(_ id: String, fallbackUrl: String) async {
+        guard var instance = portainerInstances.first(where: { $0.instanceId == id }) else { return }
+        instance.fallbackUrl = fallbackUrl.isEmpty ? nil : fallbackUrl
+        upsertPortainerInstance(instance)
+
+        if connections[.portainer]?.instanceId == id {
+            connections[.portainer] = instance
+            await configureClient(for: .portainer, with: instance)
+            KeychainService.saveConnections(connections)
+        }
+    }
+
+    private func upsertPortainerInstance(_ connection: ServiceConnection) {
+        if let idx = portainerInstances.firstIndex(where: { $0.instanceId == connection.instanceId }) {
+            portainerInstances[idx] = connection
+        } else {
+            portainerInstances.append(connection)
+        }
+        KeychainService.savePortainerInstances(portainerInstances)
+    }
+
     // MARK: - Update fallback URL
 
     func updateFallbackURL(for type: ServiceType, fallbackUrl: String) async {
         guard var conn = connections[type] else { return }
-        conn = ServiceConnection(
-            type: type,
-            url: conn.url,
-            token: conn.token,
-            username: conn.username,
-            apiKey: conn.apiKey,
-            fallbackUrl: fallbackUrl.isEmpty ? nil : fallbackUrl
-        )
+        // Mutate in place so instanceId and name are preserved.
+        conn.fallbackUrl = fallbackUrl.isEmpty ? nil : fallbackUrl
         connections[type] = conn
+        if type == .portainer {
+            upsertPortainerInstance(conn)
+        }
         await configureClient(for: type, with: conn)
         KeychainService.saveConnections(connections)
     }

@@ -71,60 +71,43 @@ fun SettingsScreen(
                 )
             }
 
-            // --- DONATION ---
-            item {
-                val clipboardManager = LocalClipboardManager.current
-                val context = LocalContext.current
-                val cryptoAddress = "0x649641868e6876c2c1f04584a95679e01c1aaf0d"
+            // --- SUPPORT (hidden until AppLinks.SUPPORT_URL is set) ---
+            if (com.homelab.app.util.AppLinks.SUPPORT_URL.isNotBlank()) {
+                item {
+                    val uriHandler = LocalUriHandler.current
 
-                Surface(
-                    shape = RoundedCornerShape(16.dp),
-                    color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(
-                        modifier = Modifier.padding(16.dp),
-                        verticalArrangement = Arrangement.spacedBy(12.dp)
+                    Surface(
+                        onClick = { uriHandler.openUri(com.homelab.app.util.AppLinks.SUPPORT_URL) },
+                        shape = RoundedCornerShape(16.dp),
+                        color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f),
+                        modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text(
-                            text = stringResource(R.string.settings_support_title),
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                        Text(
-                            text = stringResource(R.string.settings_support_desc),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
-                        )
-                        
-                        Surface(
-                            onClick = { 
-                                clipboardManager.setText(AnnotatedString(cryptoAddress))
-                                Toast.makeText(context, context.getString(R.string.copied_to_clipboard), Toast.LENGTH_SHORT).show()
-                            },
-                            shape = RoundedCornerShape(12.dp),
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            modifier = Modifier.fillMaxWidth()
+                        Row(
+                            modifier = Modifier.padding(16.dp),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.padding(12.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
+                            Column(
+                                modifier = Modifier.weight(1f),
+                                verticalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
                                 Text(
-                                    text = cryptoAddress.take(8) + "..." + cryptoAddress.takeLast(6),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    color = MaterialTheme.colorScheme.primary,
-                                    fontFamily = androidx.compose.ui.text.font.FontFamily.Monospace
+                                    text = stringResource(R.string.settings_support_title),
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer
                                 )
                                 Text(
-                                    text = stringResource(R.string.copy),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
+                                    text = stringResource(R.string.settings_support_desc),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
                                 )
                             }
+                            Icon(
+                                imageVector = Icons.Default.ChevronRight,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer
+                            )
                         }
                     }
                 }
@@ -176,20 +159,24 @@ fun SettingsScreen(
                     
                     Row(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceEvenly
+                        horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally)
                     ) {
                         com.homelab.app.data.repository.LanguageMode.entries.forEach { lang ->
                             val isSelected = languageMode == lang
                             Surface(
                                 shape = CircleShape,
                                 color = if (isSelected) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceContainerHigh,
-                                modifier = Modifier.size(56.dp),
+                                // Share the row width so every flag fits on narrow phones, capped at the original 56.dp
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .widthIn(max = 56.dp)
+                                    .aspectRatio(1f),
                                 onClick = { viewModel.setLanguageMode(lang) }
                             ) {
                                 Box(contentAlignment = Alignment.Center) {
                                     Text(
                                         text = lang.flag,
-                                        style = MaterialTheme.typography.headlineMedium,
+                                        style = MaterialTheme.typography.titleLarge,
                                         modifier = if (!isSelected) Modifier.alpha(0.5f) else Modifier
                                     )
                                 }
@@ -447,7 +434,7 @@ fun SettingsScreen(
                                     .align(Alignment.TopStart)
                                     .padding(top = 48.dp, start = 8.dp)
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Close")
+                                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close))
                             }
                         }
                     }
@@ -485,43 +472,9 @@ fun SettingsScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    // Telegram
-                    Surface(
-                        onClick = { uriHandler.openUri("https://t.me/finalyxre") },
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier.weight(1f).height(48.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "Telegram",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-
-                    // Reddit
-                    Surface(
-                        onClick = { uriHandler.openUri("https://www.reddit.com/user/finalyxre/") },
-                        shape = RoundedCornerShape(12.dp),
-                        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        modifier = Modifier.weight(1f).height(48.dp)
-                    ) {
-                        Box(contentAlignment = Alignment.Center) {
-                            Text(
-                                text = "Reddit",
-                                style = MaterialTheme.typography.titleSmall,
-                                fontWeight = FontWeight.Bold,
-                                color = MaterialTheme.colorScheme.onSurface
-                            )
-                        }
-                    }
-
                     // GitHub
                     Surface(
-                        onClick = { uriHandler.openUri("https://github.com/JohnnWi/homelab-project") },
+                        onClick = { uriHandler.openUri(com.homelab.app.util.AppLinks.GITHUB_URL) },
                         shape = RoundedCornerShape(12.dp),
                         color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         modifier = Modifier.weight(1f).height(48.dp)
@@ -557,6 +510,7 @@ fun ServiceSettingsRow(
 
     val hiddenServices by viewModel.hiddenServices.collectAsStateWithLifecycle()
     val isHidden = hiddenServices.contains(type.name)
+    val portainerInstances by viewModel.portainerInstances.collectAsStateWithLifecycle()
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -661,7 +615,20 @@ fun ServiceSettingsRow(
                 }
             }
 
-            if (isConnected) {
+            if (isConnected && type == ServiceType.PORTAINER && portainerInstances.size > 1) {
+                // Several Portainer instances saved: one block per instance, each with its own links
+                portainerInstances.forEach { instance ->
+                    key(instance.instanceId) {
+                        PortainerInstanceSettingsItem(
+                            instance = instance,
+                            isActive = instance.instanceId == connection?.instanceId,
+                            onActivate = { viewModel.switchPortainerInstance(instance.instanceId) },
+                            onRemove = { viewModel.removePortainerInstance(instance.instanceId) },
+                            onSaveFallback = { viewModel.savePortainerInstanceFallback(instance.instanceId, it) }
+                        )
+                    }
+                }
+            } else if (isConnected) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
@@ -739,5 +706,134 @@ fun ServiceSettingsRow(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun PortainerInstanceSettingsItem(
+    instance: com.homelab.app.domain.model.ServiceConnection,
+    isActive: Boolean,
+    onActivate: () -> Unit,
+    onRemove: () -> Unit,
+    onSaveFallback: (String) -> Unit
+) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    var fallbackInput by remember(instance.fallbackUrl) { mutableStateOf(instance.fallbackUrl ?: "") }
+    var showRemoveDialog by remember { mutableStateOf(false) }
+
+    if (showRemoveDialog) {
+        AlertDialog(
+            onDismissRequest = { showRemoveDialog = false },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null) },
+            title = { Text(stringResource(R.string.portainer_remove_instance_confirm_title, instance.displayLabel)) },
+            text = { Text(stringResource(R.string.portainer_remove_instance_confirm_desc)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showRemoveDialog = false
+                        onRemove()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRemoveDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = isActive,
+                    onClick = {
+                        if (!isActive) {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            onActivate()
+                        }
+                    }
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = instance.displayLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = instance.url,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(onClick = {
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    showRemoveDialog = true
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.portainer_remove_instance),
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                color = Color.Transparent,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(42.dp)
+            ) {
+                Box(
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    if (fallbackInput.isEmpty()) {
+                        Text(
+                            stringResource(R.string.settings_fallback_url),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+                    }
+                    BasicTextField(
+                        value = fallbackInput,
+                        onValueChange = { fallbackInput = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { state ->
+                                if (!state.isFocused && fallbackInput != (instance.fallbackUrl ?: "")) {
+                                    onSaveFallback(fallbackInput)
+                                }
+                            },
+                        textStyle = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Uri,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(onDone = { onSaveFallback(fallbackInput) }),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary)
+                    )
+                }
+            }
+        }
     }
 }

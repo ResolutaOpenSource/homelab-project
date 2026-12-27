@@ -16,7 +16,7 @@ extension Translations {
         tabHome: "Home",
         tabBookmarks: "Segnalibri",
         tabSettings: "Impostazioni",
-        launcherTitle: "HomeLab",
+        launcherTitle: "RackPocket",
         launcherSubtitle: "Il tuo pannello di controllo",
         launcherConnected: "Connesso",
         launcherNotConfigured: "Non configurato",
@@ -247,7 +247,7 @@ extension Translations {
         settingsNotConnected: "Non connesso",
         settingsFallbackUrl: "URL Alternativo (fallback)",
         settingsSupportTitle: "Supporta il Progetto ❤️",
-        settingsSupportDesc: "Questa companion app è orgogliosamente Open Source e sviluppata nel mio tempo libero. Se ti è tornata utile, accetto volentieri donazioni (qualsiasi crypto su chain EVM va bene) al seguente indirizzo:",
+        settingsSupportDesc: "Questa app è open source e mantenuta nel tempo libero. Se ti è utile, puoi sostenerne lo sviluppo.",
         settingsCopied: "Indirizzo copiato negli appunti",
         settingsThemeAuto: "Auto",
         settingsContacts: "CONTATTI",
@@ -268,7 +268,7 @@ extension Translations {
         securityDisableConfirm: "Disattivare la Sicurezza?",
         securityDisableMessage: "Il PIN e le impostazioni biometriche verranno rimossi. Chiunque potrà accedere all'app.",
         securityPinMismatch: "I PIN non corrispondono. Riprova.",
-        securityBiometricReason: "Sblocca Homelab",
+        securityBiometricReason: "Sblocca RackPocket",
         securityNewPin: "Nuovo PIN",
         securityNewPinDesc: "Inserisci il nuovo PIN a 6 cifre",
         securityCurrentPin: "PIN Attuale",
@@ -311,6 +311,14 @@ extension Translations {
         onboardingWelcomeDesc: "La tua casa digitale, organizzata e semplice.",
         onboardingAskPin: "Vuoi impostare un codice di sblocco per proteggere l'app?",
         onboardingAskPinYes: "Sì, imposta un codice",
-        onboardingAskPinNo: "No, salta per ora"
+        onboardingAskPinNo: "No, salta per ora",
+
+        // Portainer multi-instance
+        portainerInstances: "Istanze",
+        portainerAddInstance: "Aggiungi Portainer",
+        portainerRemoveInstance: "Rimuovi questa istanza",
+        loginNameOptional: "Nome (opzionale)",
+        portainerRemoveConfirmTitle: "Rimuovere %@?",
+        portainerRemoveConfirmMessage: "L'indirizzo e la API key salvati per questa istanza verranno eliminati dall'app."
     )
 }

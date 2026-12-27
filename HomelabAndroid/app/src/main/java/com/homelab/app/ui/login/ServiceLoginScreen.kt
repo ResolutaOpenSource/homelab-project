@@ -48,6 +48,7 @@ fun ServiceLoginScreen(
     var username by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var apiKey by remember { mutableStateOf("") }
+    var instanceName by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }
 
     val isLoading by viewModel.isLoading.collectAsStateWithLifecycle()
@@ -129,7 +130,7 @@ fun ServiceLoginScreen(
             )
 
             Text(
-                text = "Connettiti alla tua istanza locale",
+                text = stringResource(R.string.login_subtitle),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -138,9 +139,9 @@ fun ServiceLoginScreen(
 
             // Hint
             val hint = when (serviceType) {
-                ServiceType.PORTAINER -> "Create an Access token in Portainer under My account -> Access tokens."
-                ServiceType.PIHOLE -> "Use the API Token found in Settings -> API / Web interface."
-                ServiceType.GITEA -> "If 2FA is enabled, use an App Token instead of your password."
+                ServiceType.PORTAINER -> stringResource(R.string.login_hint_portainer)
+                ServiceType.PIHOLE -> stringResource(R.string.login_hint_pihole)
+                ServiceType.GITEA -> stringResource(R.string.login_hint_gitea)
                 else -> null
             }
 
@@ -200,7 +201,8 @@ fun ServiceLoginScreen(
                     url = url,
                     username = username,
                     password = password,
-                    apiKey = apiKey
+                    apiKey = apiKey,
+                    name = instanceName
                 )
             }
 
@@ -208,7 +210,7 @@ fun ServiceLoginScreen(
             OutlinedTextField(
                 value = url,
                 onValueChange = { url = it },
-                label = { Text("URL Istanza") },
+                label = { Text(stringResource(R.string.login_url_label)) },
                 placeholder = { Text(stringResource(R.string.login_url_hint)) },
                 leadingIcon = { Icon(Icons.Default.Language, null) },
                 singleLine = true,
@@ -218,6 +220,18 @@ fun ServiceLoginScreen(
             )
 
             if (serviceType == ServiceType.PORTAINER) {
+                // Optional label to tell several Portainer instances apart
+                OutlinedTextField(
+                    value = instanceName,
+                    onValueChange = { instanceName = it },
+                    label = { Text(stringResource(R.string.login_name_optional)) },
+                    leadingIcon = { Icon(Icons.Default.Badge, null) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
+                    modifier = Modifier.fillMaxWidth().padding(bottom = 14.dp),
+                    shape = RoundedCornerShape(14.dp)
+                )
+
                 // API Key for Portainer
                 OutlinedTextField(
                     value = apiKey,

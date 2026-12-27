@@ -9,6 +9,8 @@ struct SettingsView: View {
     @Environment(Localizer.self) private var localizer
 
     @State private var fallbackInputs: [ServiceType: String] = [:]
+    @State private var instanceFallbackInputs: [String: String] = [:]
+    @State private var instancePendingRemoval: ServiceConnection?
     @State private var showDisconnectAlert: ServiceType? = nil
     @State private var showCopiedToast = false
     @State private var showDisableSecurityAlert = false
@@ -18,8 +20,6 @@ struct SettingsView: View {
     @State private var newPinInput = ""
     @State private var changePinError: String? = nil
     @FocusState private var focusedField: ServiceType?
-
-    private let cryptoAddress = "0x649641868e6876c2c1f04584a95679e01c1aaf0d"
 
     var body: some View {
         NavigationStack {
@@ -37,7 +37,9 @@ struct SettingsView: View {
                             }
                             .padding(.top, 8)
 
-                            donationSection
+                            if !AppLinks.supportURL.isEmpty {
+                                donationSection
+                            }
                             themeSection
                             languageSection
                             securitySection
@@ -82,42 +84,36 @@ struct SettingsView: View {
 
     // MARK: - Sections
 
+    /// Hidden until `AppLinks.supportURL` is set.
     private var donationSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(localizer.t.settingsSupportTitle)
-                .font(.headline)
-                .fontWeight(.bold)
-                .foregroundStyle(AppTheme.accent)
-
-            Text(localizer.t.settingsSupportDesc)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineSpacing(2)
-
-            Button {
-                UIPasteboard.general.string = cryptoAddress
-                HapticManager.medium()
-                withAnimation { showCopiedToast = true }
-            } label: {
-                HStack {
-                    let masked = cryptoAddress.prefix(8) + "..." + cryptoAddress.suffix(6)
-                    Text(masked)
-                        .font(.system(.subheadline, design: .monospaced))
-                        .foregroundStyle(AppTheme.accent)
-                    Spacer()
-                    Text(localizer.t.copy.uppercased())
-                        .font(.caption)
+        Button {
+            if let url = URL(string: AppLinks.supportURL) {
+                HapticManager.light()
+                UIApplication.shared.open(url)
+            }
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(localizer.t.settingsSupportTitle)
+                        .font(.headline)
                         .fontWeight(.bold)
                         .foregroundStyle(AppTheme.accent)
+
+                    Text(localizer.t.settingsSupportDesc)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .multilineTextAlignment(.leading)
                 }
-                .padding(12)
-                .background(Color(.systemBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(AppTheme.accent)
             }
-            .buttonStyle(.plain)
+            .padding(16)
+            .glassCard(tint: AppTheme.accent.opacity(0.1))
         }
-        .padding(16)
-        .glassCard(tint: AppTheme.accent.opacity(0.1))
+        .buttonStyle(.plain)
     }
 
     private var themeSection: some View {
@@ -157,7 +153,7 @@ struct SettingsView: View {
                 .foregroundStyle(AppTheme.accent)
                 .padding(.leading, 8)
 
-            HStack(spacing: 20) {
+            HStack(spacing: 8) {
                 ForEach(Language.allCases, id: \.self) { lang in
                     Button {
                         settingsStore.language = lang
@@ -166,7 +162,9 @@ struct SettingsView: View {
                     } label: {
                         Text(lang.flagEmoji)
                             .font(.system(size: 32))
-                            .frame(width: 56, height: 56)
+                            .minimumScaleFactor(0.5)
+                            .frame(maxWidth: 56, maxHeight: 56)
+                            .aspectRatio(1, contentMode: .fit)
                             .background(settingsStore.language == lang ? AppTheme.accent.opacity(0.2) : Color(.tertiarySystemFill))
                             .clipShape(Circle())
                             .opacity(settingsStore.language == lang ? 1.0 : 0.5)
@@ -212,6 +210,23 @@ struct SettingsView: View {
         } message: {
             Text(localizer.t.settingsDisconnectMessage)
         }
+        .alert(
+            String(format: localizer.t.portainerRemoveConfirmTitle, instancePendingRemoval?.displayLabel ?? ""),
+            isPresented: Binding(
+                get: { instancePendingRemoval != nil },
+                set: { if !$0 { instancePendingRemoval = nil } }
+            )
+        ) {
+            Button(localizer.t.cancel, role: .cancel) { }
+            Button(localizer.t.delete, role: .destructive) {
+                if let instance = instancePendingRemoval {
+                    HapticManager.medium()
+                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                }
+            }
+        } message: {
+            Text(localizer.t.portainerRemoveConfirmMessage)
+        }
     }
 
     private var contactsSection: some View {
@@ -224,11 +239,7 @@ struct SettingsView: View {
                 .padding(.top, 16)
 
             VStack(spacing: 0) {
-                ContactRow(title: "Telegram", icon: "paperplane.fill", url: "https://t.me/finalyxre", color: Color(hex: "#26A5E4"))
-                Divider().padding(.horizontal, 16)
-                ContactRow(title: "Reddit", icon: "bubble.left.and.bubble.right.fill", url: "https://www.reddit.com/user/finalyxre/", color: Color(hex: "#FF4500"))
-                Divider().padding(.horizontal, 16)
-                ContactRow(title: "GitHub", icon: "terminal.fill", url: "https://github.com/JohnnWi/homelab-project", color: .primary)
+                ContactRow(title: "GitHub", icon: "terminal.fill", url: AppLinks.githubURL, color: .primary)
             }
             .glassCard()
         }
@@ -522,7 +533,12 @@ struct SettingsView: View {
                 }
             }
 
-            if connected {
+            if connected && type == .portainer && servicesStore.portainerInstances.count > 1 {
+                // Several Portainer instances saved: one block per instance, each with its own links
+                ForEach(servicesStore.portainerInstances, id: \.instanceId) { instance in
+                    portainerInstanceRow(instance)
+                }
+            } else if connected {
                 HStack {
                     Image(systemName: "link")
                         .font(.caption2)
@@ -545,6 +561,88 @@ struct SettingsView: View {
             }
         }
         .padding(16)
+    }
+
+    @ViewBuilder
+    private func portainerInstanceRow(_ instance: ServiceConnection) -> some View {
+        let isActive = instance.instanceId == servicesStore.activePortainerInstanceId
+
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Button {
+                    guard !isActive else { return }
+                    HapticManager.light()
+                    Task { await servicesStore.switchPortainerInstance(instance.instanceId) }
+                } label: {
+                    Image(systemName: isActive ? "largecircle.fill.circle" : "circle")
+                        .foregroundStyle(isActive ? AppTheme.accent : .secondary)
+                }
+                .buttonStyle(.plain)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(instance.displayLabel)
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                    Text(instance.url)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer()
+
+                Button {
+                    instancePendingRemoval = instance
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.danger)
+                        .frame(width: 32, height: 32)
+                        .background(AppTheme.danger.opacity(0.1))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(localizer.t.portainerRemoveInstance)
+            }
+
+            HStack {
+                Image(systemName: "link")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+
+                TextField(localizer.t.settingsFallbackUrl, text: instanceFallbackBinding(for: instance))
+                    .font(.caption)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .onSubmit { saveInstanceFallback(for: instance) }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
+            )
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(isActive ? AppTheme.accent.opacity(0.08) : Color.secondary.opacity(0.06))
+        )
+    }
+
+    private func instanceFallbackBinding(for instance: ServiceConnection) -> Binding<String> {
+        Binding(
+            get: { instanceFallbackInputs[instance.instanceId] ?? instance.fallbackUrl ?? "" },
+            set: { instanceFallbackInputs[instance.instanceId] = $0 }
+        )
+    }
+
+    private func saveInstanceFallback(for instance: ServiceConnection) {
+        let value = (instanceFallbackInputs[instance.instanceId] ?? instance.fallbackUrl ?? "").trimmingCharacters(in: .whitespaces)
+        Task { await servicesStore.updatePortainerInstanceFallback(instance.instanceId, fallbackUrl: value) }
+        HapticManager.light()
     }
 
     private func themeLabel(_ mode: ThemeMode) -> String {
@@ -630,4 +728,12 @@ struct ToastView: View {
             .padding(.bottom, 24)
             .shadow(radius: 10)
     }
+}
+
+// MARK: - External links
+
+enum AppLinks {
+    static let githubURL = "https://github.com/ResolutaOpenSource/homelab-project"
+    /// Support/donation page. While empty, the "Support the project" card stays hidden.
+    static let supportURL = ""
 }

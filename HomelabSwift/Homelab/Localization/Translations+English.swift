@@ -16,7 +16,7 @@ extension Translations {
         tabHome: "Home",
         tabBookmarks: "Bookmarks",
         tabSettings: "Settings",
-        launcherTitle: "HomeLab",
+        launcherTitle: "RackPocket",
         launcherSubtitle: "Your control panel",
         launcherConnected: "Connected",
         launcherNotConfigured: "Not configured",
@@ -247,7 +247,7 @@ extension Translations {
         settingsNotConnected: "Not connected",
         settingsFallbackUrl: "Alternative URL (fallback)",
         settingsSupportTitle: "Support the Project ❤️",
-        settingsSupportDesc: "This companion app is proudly Open Source and developed in my free time. If you found it useful, I gladly accept donations (any crypto on EVM chain is fine) at the following address:",
+        settingsSupportDesc: "This app is open source and maintained in our free time. If you find it useful, you can support its development.",
         settingsCopied: "Address copied to clipboard",
         settingsThemeAuto: "Auto",
         settingsContacts: "CONTACTS",
@@ -268,7 +268,7 @@ extension Translations {
         securityDisableConfirm: "Disable Security?",
         securityDisableMessage: "Your PIN and biometric settings will be removed. Anyone can access the app.",
         securityPinMismatch: "PINs don't match. Try again.",
-        securityBiometricReason: "Unlock Homelab",
+        securityBiometricReason: "Unlock RackPocket",
         securityNewPin: "New PIN",
         securityNewPinDesc: "Enter your new 6-digit PIN",
         securityCurrentPin: "Current PIN",
@@ -311,6 +311,14 @@ extension Translations {
         onboardingWelcomeDesc: "Your digital home, organized and simple.",
         onboardingAskPin: "Do you want to set a lock code to protect the app?",
         onboardingAskPinYes: "Yes, set a code",
-        onboardingAskPinNo: "No, skip for now"
+        onboardingAskPinNo: "No, skip for now",
+
+        // Portainer multi-instance
+        portainerInstances: "Instances",
+        portainerAddInstance: "Add Portainer",
+        portainerRemoveInstance: "Remove this instance",
+        loginNameOptional: "Name (optional)",
+        portainerRemoveConfirmTitle: "Remove %@?",
+        portainerRemoveConfirmMessage: "The saved address and API key of this instance will be deleted from the app."
     )
 }

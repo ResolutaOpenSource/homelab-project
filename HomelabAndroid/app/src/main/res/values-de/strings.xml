@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Homelab</string>
+    <string name="app_name">RackPocket</string>
     
     <!-- General -->
     <string name="loading">Laden...</string>
@@ -47,7 +47,7 @@
     <!-- Settings Screen -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_support_title">Unterstütze das Projekt ❤️</string>
-    <string name="settings_support_desc">Diese Begleit-App ist stolz Open Source und wurde in meiner Freizeit entwickelt. Wenn Sie sie nützlich fanden, nehme ich gerne Spenden (jede Krypto auf EVM-Chain ist in Ordnung) unter der folgenden Adresse an:</string>
+    <string name="settings_support_desc">Diese App ist Open Source und wird in unserer Freizeit gepflegt. Wenn sie dir nützt, kannst du die Entwicklung unterstützen.</string>
     <string name="settings_theme_label">THEME</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>
@@ -178,7 +178,7 @@
     <string name="security_disable_confirm">Sicherheit deaktivieren?</string>
     <string name="security_disable_message">Ihre PIN und biometrischen Einstellungen werden entfernt. Jeder kann auf die App zugreifen.</string>
     <string name="security_pin_mismatch">PINs stimmen nicht überein. Versuchen Sie es erneut.</string>
-    <string name="biometric_reason">Homelab entsperren</string>
+    <string name="biometric_reason">RackPocket entsperren</string>
     <string name="security_new_pin">Neue PIN</string>
     <string name="security_new_pin_desc">Geben Sie Ihre neue 6-stellige PIN ein</string>
     <string name="security_current_pin">Aktuelle PIN</string>
@@ -221,4 +221,49 @@
     <string name="onboarding_ask_pin">Möchten Sie einen Sperrcode festlegen, um die App zu schützen?</string>
     <string name="onboarding_ask_pin_yes">Ja, Code festlegen</string>
     <string name="onboarding_ask_pin_no">Nein, vorerst überspringen</string>
+
+    <!-- Portainer multi-instance -->
+    <string name="portainer_instances">Instanzen</string>
+    <string name="portainer_add_instance">Portainer hinzufügen</string>
+    <string name="portainer_remove_instance">Diese Instanz entfernen</string>
+    <string name="login_name_optional">Name (optional)</string>
+
+    <!-- Previously hardcoded texts -->
+    <string name="login_subtitle">Mit deiner Instanz verbinden</string>
+    <string name="login_url_label">Instanz-URL</string>
+    <string name="login_hint_portainer">Erstelle in Portainer unter My account → Access tokens ein Zugriffstoken.</string>
+    <string name="login_hint_pihole">Verwende das API-Token unter Settings → API / Web interface.</string>
+    <string name="login_hint_gitea">Wenn 2FA aktiv ist, verwende ein App-Token statt deines Passworts.</string>
+    <string name="error_beszel_load">Beszel-Server konnten nicht geladen werden</string>
+    <string name="error_beszel_system_details">Systemdetails konnten nicht geladen werden</string>
+    <string name="error_pihole_load">Pi-hole-Daten konnten nicht geladen werden</string>
+    <string name="error_pihole_toggle">Blockierstatus konnte nicht geändert werden</string>
+    <string name="error_pihole_domains">Domains konnten nicht geladen werden</string>
+    <string name="error_pihole_add_domain">Domain konnte nicht hinzugefügt werden</string>
+    <string name="error_pihole_remove_domain">Domain konnte nicht entfernt werden</string>
+    <string name="error_portainer_load">Portainer konnte nicht geladen werden</string>
+    <string name="error_portainer_containers">Container konnten nicht geladen werden</string>
+    <string name="error_portainer_action">Aktion konnte nicht ausgeführt werden</string>
+    <string name="error_portainer_details">Details konnten nicht geladen werden</string>
+    <string name="error_portainer_logs">Logs konnten nicht abgerufen werden.</string>
+    <string name="error_gitea_repo_unavailable">Repository konnte nicht geladen werden.</string>
+    <string name="error_gitea_repo">Fehler beim Laden des Repositorys</string>
+    <string name="error_gitea_file_load">Dateien konnten nicht geladen werden</string>
+    <string name="error_gitea_file_open">Datei konnte nicht geöffnet werden</string>
+    <string name="error_gitea_commits">Commits konnten nicht geladen werden</string>
+    <string name="error_gitea_issues">Issues konnten nicht geladen werden</string>
+    <string name="error_gitea_branches">Branches konnten nicht geladen werden</string>
+    <string name="error_gitea_profile">Benutzerprofil konnte nicht abgerufen werden.</string>
+    <string name="error_gitea_connection">Verbindung zu Gitea fehlgeschlagen</string>
+    <string name="notif_channel_critical">Kritische Warnungen</string>
+    <string name="notif_channel_critical_desc">Benachrichtigungen bei ausgefallenen oder abgestürzten Servern</string>
+    <string name="notif_channel_info">Allgemeine Informationen</string>
+    <string name="notif_channel_info_desc">Statusaktualisierungen im Hintergrund</string>
+    <string name="bookmark_toggle_view">Ansicht wechseln</string>
+    <string name="clear">Löschen</string>
+    <string name="biometric_unlock">Biometrisch entsperren</string>
+    <string name="gitea_preview_truncated">(Vorschau gekürzt…)</string>
+    <string name="error_portainer_invalid_api_key">Ungültiger API-Schlüssel. Prüfe den Schlüssel und versuche es erneut.</string>
+    <string name="portainer_remove_instance_confirm_title">%s entfernen?</string>
+    <string name="portainer_remove_instance_confirm_desc">Die gespeicherte Adresse und der API-Schlüssel dieser Instanz werden aus der App gelöscht.</string>
 </resources>

@@ -9,7 +9,12 @@ import com.homelab.app.util.ServiceType
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 import com.homelab.app.data.repository.BeszelRepository
@@ -17,6 +22,7 @@ import com.homelab.app.data.repository.PiholeRepository
 
 @HiltViewModel
 class ServiceLoginViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val settingsManager: SettingsManager,
     private val portainerRepository: PortainerRepository,
     private val piholeRepository: PiholeRepository,
@@ -35,7 +41,8 @@ class ServiceLoginViewModel @Inject constructor(
         url: String,
         username: String = "",
         password: String = "",
-        apiKey: String = ""
+        apiKey: String = "",
+        name: String = ""
     ) {
         viewModelScope.launch {
             _isLoading.value = true
@@ -47,10 +54,16 @@ class ServiceLoginViewModel @Inject constructor(
                 val connection = when (serviceType) {
                     ServiceType.PORTAINER -> {
                         portainerRepository.authenticateWithApiKey(url = cleanUrl, apiKey = apiKey.trim())
+                        // Re-adding an already saved URL updates that instance instead of duplicating it
+                        val existing = settingsManager.portainerInstances.firstOrNull()
+                            ?.firstOrNull { it.url.equals(cleanUrl, ignoreCase = true) }
                         ServiceConnection(
                             type = ServiceType.PORTAINER,
                             url = cleanUrl,
-                            apiKey = apiKey.trim()
+                            apiKey = apiKey.trim(),
+                            fallbackUrl = existing?.fallbackUrl,
+                            instanceId = existing?.instanceId ?: java.util.UUID.randomUUID().toString(),
+                            name = name.trim().takeIf { it.isNotBlank() } ?: existing?.name
                         )
                     }
                     ServiceType.PIHOLE -> {
@@ -82,9 +95,13 @@ class ServiceLoginViewModel @Inject constructor(
                     else -> throw IllegalArgumentException("Unknown service type")
                 }
                 
-                settingsManager.saveConnection(connection)
+                if (serviceType == ServiceType.PORTAINER) {
+                    settingsManager.addPortainerInstance(connection)
+                } else {
+                    settingsManager.saveConnection(connection)
+                }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Unknown error occurred"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_unknown)
             } finally {
                 _isLoading.value = false
             }

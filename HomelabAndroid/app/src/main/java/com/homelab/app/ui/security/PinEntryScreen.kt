@@ -1,6 +1,8 @@
 package com.homelab.app.ui.security
 
 import androidx.compose.animation.*
+import androidx.compose.ui.res.stringResource
+import com.homelab.app.R
 import androidx.compose.animation.core.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Backspace
@@ -191,7 +193,7 @@ fun PinEntryScreen(
                         PadButton(onClick = onBiometricTap) {
                             Icon(
                                 imageVector = Icons.Default.Fingerprint,
-                                contentDescription = "Biometric",
+                                contentDescription = stringResource(R.string.biometric_unlock),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(28.dp)
                             )
@@ -224,7 +226,7 @@ fun PinEntryScreen(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Backspace,
-                            contentDescription = "Delete",
+                            contentDescription = stringResource(R.string.delete),
                             tint = MaterialTheme.colorScheme.onSurface
                         )
                     }

@@ -401,7 +401,7 @@ private fun FileBrowserContent(viewModel: GiteaRepoDetailViewModel, modifier: Mo
                         }
                         HorizontalDivider(color = MaterialTheme.colorScheme.surfaceVariant)
                         MarkdownText(
-                            markdown = content.take(25000) + if (content.length > 25000) "\n\n(Preview truncated...)" else "",
+                            markdown = content.take(25000) + if (content.length > 25000) "\n\n" + stringResource(R.string.gitea_preview_truncated) else "",
                             modifier = Modifier.padding(16.dp),
                             style = MaterialTheme.typography.bodyMedium.copy(color = MaterialTheme.colorScheme.onSurface)
                         )
@@ -472,7 +472,7 @@ private fun FileViewerContent(viewModel: GiteaRepoDetailViewModel, file: GiteaFi
                             }
                         } else {
                             Box(modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
-                                Text(errorMsg ?: "Errore sconosciuto", color = MaterialTheme.colorScheme.error)
+                                Text(errorMsg ?: stringResource(R.string.error_unknown), color = MaterialTheme.colorScheme.error)
                             }
                         }
                     } else if (file.decodedContent != null) {
