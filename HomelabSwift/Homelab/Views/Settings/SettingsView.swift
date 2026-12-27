@@ -9,6 +9,7 @@ struct SettingsView: View {
     @Environment(Localizer.self) private var localizer
 
     @State private var fallbackInputs: [ServiceType: String] = [:]
+    @State private var instanceFallbackInputs: [String: String] = [:]
     @State private var showDisconnectAlert: ServiceType? = nil
     @State private var showCopiedToast = false
     @State private var showDisableSecurityAlert = false
@@ -524,7 +525,12 @@ struct SettingsView: View {
                 }
             }
 
-            if connected {
+            if connected && type == .portainer && servicesStore.portainerInstances.count > 1 {
+                // Several Portainer instances saved: one block per instance, each with its own links
+                ForEach(servicesStore.portainerInstances, id: \.instanceId) { instance in
+                    portainerInstanceRow(instance)
+                }
+            } else if connected {
                 HStack {
                     Image(systemName: "link")
                         .font(.caption2)
@@ -547,6 +553,89 @@ struct SettingsView: View {
             }
         }
         .padding(16)
+    }
+
+    @ViewBuilder
+    private func portainerInstanceRow(_ instance: ServiceConnection) -> some View {
+        let isActive = instance.instanceId == servicesStore.activePortainerInstanceId
+
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 10) {
+                Button {
+                    guard !isActive else { return }
+                    HapticManager.light()
+                    Task { await servicesStore.switchPortainerInstance(instance.instanceId) }
+                } label: {
+                    Image(systemName: isActive ? "largecircle.fill.circle" : "circle")
+                        .foregroundStyle(isActive ? AppTheme.accent : .secondary)
+                }
+                .buttonStyle(.plain)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(instance.displayLabel)
+                        .font(.subheadline)
+                        .fontWeight(.semibold)
+                        .lineLimit(1)
+                    Text(instance.url)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                }
+
+                Spacer()
+
+                Button {
+                    HapticManager.medium()
+                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                } label: {
+                    Image(systemName: "trash")
+                        .font(.caption)
+                        .foregroundStyle(AppTheme.danger)
+                        .frame(width: 32, height: 32)
+                        .background(AppTheme.danger.opacity(0.1))
+                        .clipShape(RoundedRectangle(cornerRadius: 8))
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(localizer.t.portainerRemoveInstance)
+            }
+
+            HStack {
+                Image(systemName: "link")
+                    .font(.caption2)
+                    .foregroundStyle(.secondary)
+
+                TextField(localizer.t.settingsFallbackUrl, text: instanceFallbackBinding(for: instance))
+                    .font(.caption)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .onSubmit { saveInstanceFallback(for: instance) }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
+            .background(
+                RoundedRectangle(cornerRadius: 12)
+                    .stroke(Color.secondary.opacity(0.2), lineWidth: 1)
+            )
+        }
+        .padding(12)
+        .background(
+            RoundedRectangle(cornerRadius: 12)
+                .fill(isActive ? AppTheme.accent.opacity(0.08) : Color.secondary.opacity(0.06))
+        )
+    }
+
+    private func instanceFallbackBinding(for instance: ServiceConnection) -> Binding<String> {
+        Binding(
+            get: { instanceFallbackInputs[instance.instanceId] ?? instance.fallbackUrl ?? "" },
+            set: { instanceFallbackInputs[instance.instanceId] = $0 }
+        )
+    }
+
+    private func saveInstanceFallback(for instance: ServiceConnection) {
+        let value = (instanceFallbackInputs[instance.instanceId] ?? instance.fallbackUrl ?? "").trimmingCharacters(in: .whitespaces)
+        Task { await servicesStore.updatePortainerInstanceFallback(instance.instanceId, fallbackUrl: value) }
+        HapticManager.light()
     }
 
     private func themeLabel(_ mode: ThemeMode) -> String {

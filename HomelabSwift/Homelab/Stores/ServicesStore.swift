@@ -186,6 +186,19 @@ final class ServicesStore {
         }
     }
 
+    /// Sets (or clears, when empty) the fallback URL of any saved instance, active or not.
+    func updatePortainerInstanceFallback(_ id: String, fallbackUrl: String) async {
+        guard var instance = portainerInstances.first(where: { $0.instanceId == id }) else { return }
+        instance.fallbackUrl = fallbackUrl.isEmpty ? nil : fallbackUrl
+        upsertPortainerInstance(instance)
+
+        if connections[.portainer]?.instanceId == id {
+            connections[.portainer] = instance
+            await configureClient(for: .portainer, with: instance)
+            KeychainService.saveConnections(connections)
+        }
+    }
+
     private func upsertPortainerInstance(_ connection: ServiceConnection) {
         if let idx = portainerInstances.firstIndex(where: { $0.instanceId == connection.instanceId }) {
             portainerInstances[idx] = connection

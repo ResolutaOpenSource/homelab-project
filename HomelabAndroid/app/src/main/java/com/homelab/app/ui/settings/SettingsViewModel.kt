@@ -42,6 +42,35 @@ class SettingsViewModel @Inject constructor(
         }
     }
 
+    // --- Portainer: every saved instance ---
+
+    val portainerInstances: StateFlow<List<ServiceConnection>> = settingsManager.portainerInstances
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
+
+    fun savePortainerInstanceFallback(instanceId: String, fallbackUrl: String) {
+        viewModelScope.launch {
+            var processedUrl = fallbackUrl.trim().takeIf { it.isNotBlank() }
+            if (processedUrl != null && !processedUrl.startsWith("http")) {
+                processedUrl = "https://$processedUrl"
+            }
+            settingsManager.updatePortainerInstanceFallback(instanceId, processedUrl)
+        }
+    }
+
+    fun switchPortainerInstance(instanceId: String) {
+        viewModelScope.launch {
+            settingsManager.switchPortainerInstance(instanceId)
+            servicesRepository.checkReachability(ServiceType.PORTAINER)
+        }
+    }
+
+    fun removePortainerInstance(instanceId: String) {
+        viewModelScope.launch {
+            settingsManager.removePortainerInstance(instanceId)
+            servicesRepository.checkReachability(ServiceType.PORTAINER)
+        }
+    }
+
     fun disconnectService(type: ServiceType) {
         viewModelScope.launch {
             servicesRepository.disconnectService(type)

@@ -561,6 +561,7 @@ fun ServiceSettingsRow(
 
     val hiddenServices by viewModel.hiddenServices.collectAsStateWithLifecycle()
     val isHidden = hiddenServices.contains(type.name)
+    val portainerInstances by viewModel.portainerInstances.collectAsStateWithLifecycle()
 
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -665,7 +666,20 @@ fun ServiceSettingsRow(
                 }
             }
 
-            if (isConnected) {
+            if (isConnected && type == ServiceType.PORTAINER && portainerInstances.size > 1) {
+                // Several Portainer instances saved: one block per instance, each with its own links
+                portainerInstances.forEach { instance ->
+                    key(instance.instanceId) {
+                        PortainerInstanceSettingsItem(
+                            instance = instance,
+                            isActive = instance.instanceId == connection?.instanceId,
+                            onActivate = { viewModel.switchPortainerInstance(instance.instanceId) },
+                            onRemove = { viewModel.removePortainerInstance(instance.instanceId) },
+                            onSaveFallback = { viewModel.savePortainerInstanceFallback(instance.instanceId, it) }
+                        )
+                    }
+                }
+            } else if (isConnected) {
                 Surface(
                     shape = RoundedCornerShape(12.dp),
                     border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
@@ -743,5 +757,108 @@ fun ServiceSettingsRow(
                 }
             }
         )
+    }
+}
+
+@Composable
+private fun PortainerInstanceSettingsItem(
+    instance: com.homelab.app.domain.model.ServiceConnection,
+    isActive: Boolean,
+    onActivate: () -> Unit,
+    onRemove: () -> Unit,
+    onSaveFallback: (String) -> Unit
+) {
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
+    var fallbackInput by remember(instance.fallbackUrl) { mutableStateOf(instance.fallbackUrl ?: "") }
+
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = if (isActive) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.35f) else MaterialTheme.colorScheme.surfaceContainer,
+        modifier = Modifier.fillMaxWidth()
+    ) {
+        Column(
+            modifier = Modifier.padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                RadioButton(
+                    selected = isActive,
+                    onClick = {
+                        if (!isActive) {
+                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
+                            onActivate()
+                        }
+                    }
+                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = instance.displayLabel,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                    Text(
+                        text = instance.url,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+                    )
+                }
+                IconButton(onClick = {
+                    haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
+                    onRemove()
+                }) {
+                    Icon(
+                        imageVector = Icons.Default.Delete,
+                        contentDescription = stringResource(R.string.portainer_remove_instance),
+                        tint = MaterialTheme.colorScheme.error,
+                        modifier = Modifier.size(20.dp)
+                    )
+                }
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.5f)),
+                color = Color.Transparent,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(42.dp)
+            ) {
+                Box(
+                    modifier = Modifier.padding(horizontal = 12.dp),
+                    contentAlignment = Alignment.CenterStart
+                ) {
+                    if (fallbackInput.isEmpty()) {
+                        Text(
+                            stringResource(R.string.settings_fallback_url),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                        )
+                    }
+                    BasicTextField(
+                        value = fallbackInput,
+                        onValueChange = { fallbackInput = it },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .onFocusChanged { state ->
+                                if (!state.isFocused && fallbackInput != (instance.fallbackUrl ?: "")) {
+                                    onSaveFallback(fallbackInput)
+                                }
+                            },
+                        textStyle = MaterialTheme.typography.bodySmall.copy(color = MaterialTheme.colorScheme.onSurface),
+                        singleLine = true,
+                        keyboardOptions = KeyboardOptions(
+                            keyboardType = KeyboardType.Uri,
+                            imeAction = ImeAction.Done
+                        ),
+                        keyboardActions = KeyboardActions(onDone = { onSaveFallback(fallbackInput) }),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary)
+                    )
+                }
+            }
+        }
     }
 }

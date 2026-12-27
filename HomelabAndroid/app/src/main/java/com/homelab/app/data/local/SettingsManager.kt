@@ -105,6 +105,20 @@ class SettingsManager @Inject constructor(
         }
     }
 
+    /** Sets (or clears, when blank) the fallback URL of any saved instance, active or not. */
+    suspend fun updatePortainerInstanceFallback(instanceId: String, fallbackUrl: String?) {
+        dataStore.edit { prefs ->
+            val instances = readPortainerInstances(prefs)
+            val target = instances.firstOrNull { it.instanceId == instanceId } ?: return@edit
+            val updated = target.copy(fallbackUrl = fallbackUrl?.takeIf { it.isNotBlank() })
+            writePortainerInstances(prefs, upsert(instances, updated))
+            val activeKey = Keys.connectionKey(ServiceType.PORTAINER)
+            if (decodeConnection(prefs[activeKey])?.instanceId == instanceId) {
+                prefs[activeKey] = json.encodeToString(updated)
+            }
+        }
+    }
+
     suspend fun removePortainerInstance(instanceId: String) {
         dataStore.edit { prefs ->
             removePortainerInstanceInternal(prefs, instanceId)
