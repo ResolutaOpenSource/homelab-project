@@ -47,7 +47,7 @@
     <!-- Settings Screen -->
     <string name="settings_title">Einstellungen</string>
     <string name="settings_support_title">Unterstütze das Projekt ❤️</string>
-    <string name="settings_support_desc">Diese Begleit-App ist stolz Open Source und wurde in meiner Freizeit entwickelt. Wenn Sie sie nützlich fanden, nehme ich gerne Spenden (jede Krypto auf EVM-Chain ist in Ordnung) unter der folgenden Adresse an:</string>
+    <string name="settings_support_desc">Diese App ist Open Source und wird in unserer Freizeit gepflegt. Wenn sie dir nützt, kannst du die Entwicklung unterstützen.</string>
     <string name="settings_theme_label">THEME</string>
     <string name="settings_theme_light">Hell</string>
     <string name="settings_theme_dark">Dunkel</string>

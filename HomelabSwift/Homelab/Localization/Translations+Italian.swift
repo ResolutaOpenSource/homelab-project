@@ -247,7 +247,7 @@ extension Translations {
         settingsNotConnected: "Non connesso",
         settingsFallbackUrl: "URL Alternativo (fallback)",
         settingsSupportTitle: "Supporta il Progetto ❤️",
-        settingsSupportDesc: "Questa companion app è orgogliosamente Open Source e sviluppata nel mio tempo libero. Se ti è tornata utile, accetto volentieri donazioni (qualsiasi crypto su chain EVM va bene) al seguente indirizzo:",
+        settingsSupportDesc: "Questa app è open source e mantenuta nel tempo libero. Se ti è utile, puoi sostenerne lo sviluppo.",
         settingsCopied: "Indirizzo copiato negli appunti",
         settingsThemeAuto: "Auto",
         settingsContacts: "CONTATTI",

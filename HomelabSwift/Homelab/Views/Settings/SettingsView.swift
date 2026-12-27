@@ -20,8 +20,6 @@ struct SettingsView: View {
     @State private var changePinError: String? = nil
     @FocusState private var focusedField: ServiceType?
 
-    private let cryptoAddress = "0x649641868e6876c2c1f04584a95679e01c1aaf0d"
-
     var body: some View {
         NavigationStack {
             ZStack {
@@ -38,7 +36,9 @@ struct SettingsView: View {
                             }
                             .padding(.top, 8)
 
-                            donationSection
+                            if !AppLinks.supportURL.isEmpty {
+                                donationSection
+                            }
                             themeSection
                             languageSection
                             securitySection
@@ -83,42 +83,36 @@ struct SettingsView: View {
 
     // MARK: - Sections
 
+    /// Hidden until `AppLinks.supportURL` is set.
     private var donationSection: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Text(localizer.t.settingsSupportTitle)
-                .font(.headline)
-                .fontWeight(.bold)
-                .foregroundStyle(AppTheme.accent)
-
-            Text(localizer.t.settingsSupportDesc)
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .lineSpacing(2)
-
-            Button {
-                UIPasteboard.general.string = cryptoAddress
-                HapticManager.medium()
-                withAnimation { showCopiedToast = true }
-            } label: {
-                HStack {
-                    let masked = cryptoAddress.prefix(8) + "..." + cryptoAddress.suffix(6)
-                    Text(masked)
-                        .font(.system(.subheadline, design: .monospaced))
-                        .foregroundStyle(AppTheme.accent)
-                    Spacer()
-                    Text(localizer.t.copy.uppercased())
-                        .font(.caption)
+        Button {
+            if let url = URL(string: AppLinks.supportURL) {
+                HapticManager.light()
+                UIApplication.shared.open(url)
+            }
+        } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(localizer.t.settingsSupportTitle)
+                        .font(.headline)
                         .fontWeight(.bold)
                         .foregroundStyle(AppTheme.accent)
+
+                    Text(localizer.t.settingsSupportDesc)
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .lineSpacing(2)
+                        .multilineTextAlignment(.leading)
                 }
-                .padding(12)
-                .background(Color(.systemBackground))
-                .clipShape(RoundedRectangle(cornerRadius: 12))
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.caption.bold())
+                    .foregroundStyle(AppTheme.accent)
             }
-            .buttonStyle(.plain)
+            .padding(16)
+            .glassCard(tint: AppTheme.accent.opacity(0.1))
         }
-        .padding(16)
-        .glassCard(tint: AppTheme.accent.opacity(0.1))
+        .buttonStyle(.plain)
     }
 
     private var themeSection: some View {
@@ -227,11 +221,7 @@ struct SettingsView: View {
                 .padding(.top, 16)
 
             VStack(spacing: 0) {
-                ContactRow(title: "Telegram", icon: "paperplane.fill", url: "https://t.me/finalyxre", color: Color(hex: "#26A5E4"))
-                Divider().padding(.horizontal, 16)
-                ContactRow(title: "Reddit", icon: "bubble.left.and.bubble.right.fill", url: "https://www.reddit.com/user/finalyxre/", color: Color(hex: "#FF4500"))
-                Divider().padding(.horizontal, 16)
-                ContactRow(title: "GitHub", icon: "terminal.fill", url: "https://github.com/JohnnWi/homelab-project", color: .primary)
+                ContactRow(title: "GitHub", icon: "terminal.fill", url: AppLinks.githubURL, color: .primary)
             }
             .glassCard()
         }
@@ -721,4 +711,12 @@ struct ToastView: View {
             .padding(.bottom, 24)
             .shadow(radius: 10)
     }
+}
+
+// MARK: - External links
+
+enum AppLinks {
+    static let githubURL = "https://github.com/ResolutaOpenSource/homelab-project"
+    /// Support/donation page. While empty, the "Support the project" card stays hidden.
+    static let supportURL = ""
 }

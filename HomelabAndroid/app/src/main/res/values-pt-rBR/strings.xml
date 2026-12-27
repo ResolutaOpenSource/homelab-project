@@ -47,7 +47,7 @@
     <!-- Settings Screen -->
     <string name="settings_title">Configurações</string>
     <string name="settings_support_title">Apoie o projeto ❤️</string>
-    <string name="settings_support_desc">Este app complementar é orgulhosamente Open Source e desenvolvido no meu tempo livre. Se ele foi útil para você, aceito doações com prazer (qualquer cripto em rede EVM serve) no seguinte endereço:</string>
+    <string name="settings_support_desc">Este app é de código aberto e mantido no nosso tempo livre. Se ele for útil para você, apoie o desenvolvimento.</string>
     <string name="settings_theme_label">TEMA</string>
     <string name="settings_theme_light">Claro</string>
     <string name="settings_theme_dark">Escuro</string>
