@@ -259,4 +259,9 @@
     <string name="notif_channel_critical_desc">Notifications pour les serveurs hors ligne ou en panne</string>
     <string name="notif_channel_info">Informations générales</string>
     <string name="notif_channel_info_desc">Mises à jour d\'état en arrière-plan</string>
+    <string name="bookmark_toggle_view">Changer de vue</string>
+    <string name="clear">Effacer</string>
+    <string name="biometric_unlock">Déverrouillage biométrique</string>
+    <string name="gitea_preview_truncated">(Aperçu tronqué…)</string>
+    <string name="error_portainer_invalid_api_key">Clé API invalide. Vérifiez la clé et réessayez.</string>
 </resources>

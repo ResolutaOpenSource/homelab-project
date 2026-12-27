@@ -451,7 +451,7 @@ fun SettingsScreen(
                                     .align(Alignment.TopStart)
                                     .padding(top = 48.dp, start = 8.dp)
                             ) {
-                                Icon(Icons.Default.Close, contentDescription = "Close")
+                                Icon(Icons.Default.Close, contentDescription = stringResource(R.string.close))
                             }
                         }
                     }

@@ -291,4 +291,9 @@
     <string name="notif_channel_critical_desc">Notifiche per server down o crash</string>
     <string name="notif_channel_info">Informazioni generali</string>
     <string name="notif_channel_info_desc">Aggiornamenti di stato in background</string>
+    <string name="bookmark_toggle_view">Cambia vista</string>
+    <string name="clear">Cancella</string>
+    <string name="biometric_unlock">Sblocco biometrico</string>
+    <string name="gitea_preview_truncated">(Anteprima troncata…)</string>
+    <string name="error_portainer_invalid_api_key">API key non valida. Controlla la chiave e riprova.</string>
 </resources>

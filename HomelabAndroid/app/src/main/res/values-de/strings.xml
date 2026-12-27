@@ -259,4 +259,9 @@
     <string name="notif_channel_critical_desc">Benachrichtigungen bei ausgefallenen oder abgestürzten Servern</string>
     <string name="notif_channel_info">Allgemeine Informationen</string>
     <string name="notif_channel_info_desc">Statusaktualisierungen im Hintergrund</string>
+    <string name="bookmark_toggle_view">Ansicht wechseln</string>
+    <string name="clear">Löschen</string>
+    <string name="biometric_unlock">Biometrisch entsperren</string>
+    <string name="gitea_preview_truncated">(Vorschau gekürzt…)</string>
+    <string name="error_portainer_invalid_api_key">Ungültiger API-Schlüssel. Prüfe den Schlüssel und versuche es erneut.</string>
 </resources>

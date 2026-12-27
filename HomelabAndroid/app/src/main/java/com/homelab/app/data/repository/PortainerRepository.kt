@@ -5,11 +5,16 @@ import com.homelab.app.data.remote.api.PortainerApi
 import com.homelab.app.data.remote.dto.portainer.*
 import com.homelab.app.util.ServiceType
 import kotlinx.coroutines.flow.firstOrNull
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 import javax.inject.Singleton
 
 @Singleton
 class PortainerRepository @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val api: PortainerApi,
     private val settingsManager: SettingsManager
 ) {
@@ -29,7 +34,7 @@ class PortainerRepository @Inject constructor(
             // Throw custom error mapped to iOS functionality if it's an HTTP exception
             if (e is retrofit2.HttpException) {
                 if (e.code() == 401 || e.code() == 403) {
-                    throw Exception("Invalid API Key. Check the key and try again.")
+                    throw Exception(context.localizedString(R.string.error_portainer_invalid_api_key))
                 }
             }
             throw e

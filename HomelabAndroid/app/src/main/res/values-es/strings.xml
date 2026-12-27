@@ -259,4 +259,9 @@
     <string name="notif_channel_critical_desc">Notificaciones de servidores caídos o con fallos</string>
     <string name="notif_channel_info">Información general</string>
     <string name="notif_channel_info_desc">Actualizaciones de estado en segundo plano</string>
+    <string name="bookmark_toggle_view">Cambiar vista</string>
+    <string name="clear">Borrar</string>
+    <string name="biometric_unlock">Desbloqueo biométrico</string>
+    <string name="gitea_preview_truncated">(Vista previa truncada…)</string>
+    <string name="error_portainer_invalid_api_key">Clave API no válida. Revisa la clave e inténtalo de nuevo.</string>
 </resources>
