@@ -264,4 +264,6 @@
     <string name="biometric_unlock">Déverrouillage biométrique</string>
     <string name="gitea_preview_truncated">(Aperçu tronqué…)</string>
     <string name="error_portainer_invalid_api_key">Clé API invalide. Vérifiez la clé et réessayez.</string>
+    <string name="portainer_remove_instance_confirm_title">Supprimer %s ?</string>
+    <string name="portainer_remove_instance_confirm_desc">L\'adresse et la clé API enregistrées pour cette instance seront supprimées de l\'application.</string>
 </resources>

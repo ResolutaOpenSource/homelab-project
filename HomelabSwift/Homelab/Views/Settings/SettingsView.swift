@@ -10,6 +10,7 @@ struct SettingsView: View {
 
     @State private var fallbackInputs: [ServiceType: String] = [:]
     @State private var instanceFallbackInputs: [String: String] = [:]
+    @State private var instancePendingRemoval: ServiceConnection?
     @State private var showDisconnectAlert: ServiceType? = nil
     @State private var showCopiedToast = false
     @State private var showDisableSecurityAlert = false
@@ -208,6 +209,23 @@ struct SettingsView: View {
             }
         } message: {
             Text(localizer.t.settingsDisconnectMessage)
+        }
+        .alert(
+            String(format: localizer.t.portainerRemoveConfirmTitle, instancePendingRemoval?.displayLabel ?? ""),
+            isPresented: Binding(
+                get: { instancePendingRemoval != nil },
+                set: { if !$0 { instancePendingRemoval = nil } }
+            )
+        ) {
+            Button(localizer.t.cancel, role: .cancel) { }
+            Button(localizer.t.delete, role: .destructive) {
+                if let instance = instancePendingRemoval {
+                    HapticManager.medium()
+                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                }
+            }
+        } message: {
+            Text(localizer.t.portainerRemoveConfirmMessage)
         }
     }
 
@@ -575,8 +593,7 @@ struct SettingsView: View {
                 Spacer()
 
                 Button {
-                    HapticManager.medium()
-                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                    instancePendingRemoval = instance
                 } label: {
                     Image(systemName: "trash")
                         .font(.caption)

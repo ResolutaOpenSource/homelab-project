@@ -299,4 +299,6 @@
     <string name="biometric_unlock">Desbloqueio por biometria</string>
     <string name="gitea_preview_truncated">(Prévia truncada…)</string>
     <string name="error_portainer_invalid_api_key">API key inválida. Confira a chave e tente de novo.</string>
+    <string name="portainer_remove_instance_confirm_title">Remover %s?</string>
+    <string name="portainer_remove_instance_confirm_desc">O endereço e a API key salvos desta instância serão apagados do app.</string>
 </resources>

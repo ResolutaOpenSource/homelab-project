@@ -60,9 +60,37 @@ fun PortainerDashboardScreen(
     val activeInstanceId by viewModel.activeInstanceId.collectAsStateWithLifecycle()
     val activeInstance = instances.firstOrNull { it.instanceId == activeInstanceId }
     var showInstanceMenu by remember { mutableStateOf(false) }
+    var showRemoveDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         viewModel.fetchAll()
+    }
+
+    if (showRemoveDialog && activeInstance != null) {
+        AlertDialog(
+            onDismissRequest = { showRemoveDialog = false },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null) },
+            title = { Text(stringResource(R.string.portainer_remove_instance_confirm_title, activeInstance.displayLabel)) },
+            text = { Text(stringResource(R.string.portainer_remove_instance_confirm_desc)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showRemoveDialog = false
+                        val wasLast = instances.size <= 1
+                        viewModel.removeInstance(activeInstance.instanceId)
+                        if (wasLast) onNavigateBack()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRemoveDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
     }
 
     Scaffold(
@@ -151,9 +179,7 @@ fun PortainerDashboardScreen(
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.LongPress)
                                         showInstanceMenu = false
-                                        val wasLast = instances.size <= 1
-                                        activeInstanceId?.let { viewModel.removeInstance(it) }
-                                        if (wasLast) onNavigateBack()
+                                        showRemoveDialog = true
                                     }
                                 )
                             }

@@ -317,6 +317,8 @@ extension Translations {
         portainerInstances: "Instances",
         portainerAddInstance: "Add Portainer",
         portainerRemoveInstance: "Remove this instance",
-        loginNameOptional: "Name (optional)"
+        loginNameOptional: "Name (optional)",
+        portainerRemoveConfirmTitle: "Remove %@?",
+        portainerRemoveConfirmMessage: "The saved address and API key of this instance will be deleted from the app."
     )
 }

@@ -319,7 +319,9 @@ extension Translations {
         portainerInstances: "Instances",
         portainerAddInstance: "Ajouter un Portainer",
         portainerRemoveInstance: "Supprimer cette instance",
-        loginNameOptional: "Nom (facultatif)"
+        loginNameOptional: "Nom (facultatif)",
+        portainerRemoveConfirmTitle: "Supprimer %@ ?",
+        portainerRemoveConfirmMessage: "L'adresse et la clé API enregistrées pour cette instance seront supprimées de l'application."
     )
 
     static let spanish = Translations(
@@ -640,7 +642,9 @@ extension Translations {
         portainerInstances: "Instancias",
         portainerAddInstance: "Añadir Portainer",
         portainerRemoveInstance: "Eliminar esta instancia",
-        loginNameOptional: "Nombre (opcional)"
+        loginNameOptional: "Nombre (opcional)",
+        portainerRemoveConfirmTitle: "¿Eliminar %@?",
+        portainerRemoveConfirmMessage: "La dirección y la clave API guardadas de esta instancia se borrarán de la app."
     )
 
     static let german = Translations(
@@ -961,7 +965,9 @@ extension Translations {
         portainerInstances: "Instanzen",
         portainerAddInstance: "Portainer hinzufügen",
         portainerRemoveInstance: "Diese Instanz entfernen",
-        loginNameOptional: "Name (optional)"
+        loginNameOptional: "Name (optional)",
+        portainerRemoveConfirmTitle: "%@ entfernen?",
+        portainerRemoveConfirmMessage: "Die gespeicherte Adresse und der API-Schlüssel dieser Instanz werden aus der App gelöscht."
     )
 
     static let portugueseBR = Translations(
@@ -1282,6 +1288,8 @@ extension Translations {
         portainerInstances: "Instâncias",
         portainerAddInstance: "Adicionar Portainer",
         portainerRemoveInstance: "Remover esta instância",
-        loginNameOptional: "Nome (opcional)"
+        loginNameOptional: "Nome (opcional)",
+        portainerRemoveConfirmTitle: "Remover %@?",
+        portainerRemoveConfirmMessage: "O endereço e a API key salvos desta instância serão apagados do app."
     )
 }

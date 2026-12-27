@@ -719,6 +719,32 @@ private fun PortainerInstanceSettingsItem(
 ) {
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     var fallbackInput by remember(instance.fallbackUrl) { mutableStateOf(instance.fallbackUrl ?: "") }
+    var showRemoveDialog by remember { mutableStateOf(false) }
+
+    if (showRemoveDialog) {
+        AlertDialog(
+            onDismissRequest = { showRemoveDialog = false },
+            icon = { Icon(Icons.Default.Warning, contentDescription = null) },
+            title = { Text(stringResource(R.string.portainer_remove_instance_confirm_title, instance.displayLabel)) },
+            text = { Text(stringResource(R.string.portainer_remove_instance_confirm_desc)) },
+            confirmButton = {
+                Button(
+                    onClick = {
+                        showRemoveDialog = false
+                        onRemove()
+                    },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
+                ) {
+                    Text(stringResource(R.string.delete))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showRemoveDialog = false }) {
+                    Text(stringResource(R.string.cancel))
+                }
+            }
+        )
+    }
 
     Surface(
         shape = RoundedCornerShape(12.dp),
@@ -757,7 +783,7 @@ private fun PortainerInstanceSettingsItem(
                 }
                 IconButton(onClick = {
                     haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
-                    onRemove()
+                    showRemoveDialog = true
                 }) {
                     Icon(
                         imageVector = Icons.Default.Delete,

@@ -264,4 +264,6 @@
     <string name="biometric_unlock">Desbloqueo biométrico</string>
     <string name="gitea_preview_truncated">(Vista previa truncada…)</string>
     <string name="error_portainer_invalid_api_key">Clave API no válida. Revisa la clave e inténtalo de nuevo.</string>
+    <string name="portainer_remove_instance_confirm_title">¿Eliminar %s?</string>
+    <string name="portainer_remove_instance_confirm_desc">La dirección y la clave API guardadas de esta instancia se borrarán de la app.</string>
 </resources>

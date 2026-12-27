@@ -8,6 +8,7 @@ struct PortainerDashboard: View {
     @Environment(\.dismiss) private var dismiss
 
     @State private var showAddInstance = false
+    @State private var instancePendingRemoval: ServiceConnection?
     /// Bumped whenever the active instance changes, so a response that was still
     /// in flight for the previous instance is discarded instead of shown.
     @State private var loadGeneration = 0
@@ -80,6 +81,23 @@ struct PortainerDashboard: View {
         .sheet(isPresented: $showAddInstance) {
             ServiceLoginView(serviceType: .portainer)
         }
+        .alert(
+            String(format: localizer.t.portainerRemoveConfirmTitle, instancePendingRemoval?.displayLabel ?? ""),
+            isPresented: Binding(
+                get: { instancePendingRemoval != nil },
+                set: { if !$0 { instancePendingRemoval = nil } }
+            )
+        ) {
+            Button(localizer.t.cancel, role: .cancel) { }
+            Button(localizer.t.delete, role: .destructive) {
+                if let instance = instancePendingRemoval {
+                    HapticManager.medium()
+                    Task { await servicesStore.removePortainerInstance(instance.instanceId) }
+                }
+            }
+        } message: {
+            Text(localizer.t.portainerRemoveConfirmMessage)
+        }
         .onChange(of: servicesStore.activePortainerInstanceId) { _, newId in
             if newId == nil {
                 // Last instance removed: nothing left to show.
@@ -118,8 +136,7 @@ struct PortainerDashboard: View {
 
             if let activeId = servicesStore.activePortainerInstanceId {
                 Button(role: .destructive) {
-                    HapticManager.medium()
-                    Task { await servicesStore.removePortainerInstance(activeId) }
+                    instancePendingRemoval = servicesStore.portainerInstances.first { $0.instanceId == activeId }
                 } label: {
                     Label(localizer.t.portainerRemoveInstance, systemImage: "trash")
                 }

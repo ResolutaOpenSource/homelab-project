@@ -264,4 +264,6 @@
     <string name="biometric_unlock">Biometrisch entsperren</string>
     <string name="gitea_preview_truncated">(Vorschau gekürzt…)</string>
     <string name="error_portainer_invalid_api_key">Ungültiger API-Schlüssel. Prüfe den Schlüssel und versuche es erneut.</string>
+    <string name="portainer_remove_instance_confirm_title">%s entfernen?</string>
+    <string name="portainer_remove_instance_confirm_desc">Die gespeicherte Adresse und der API-Schlüssel dieser Instanz werden aus der App gelöscht.</string>
 </resources>

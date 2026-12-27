@@ -299,4 +299,6 @@
     <string name="biometric_unlock">Biometric unlock</string>
     <string name="gitea_preview_truncated">(Preview truncated…)</string>
     <string name="error_portainer_invalid_api_key">Invalid API key. Check the key and try again.</string>
+    <string name="portainer_remove_instance_confirm_title">Remove %s?</string>
+    <string name="portainer_remove_instance_confirm_desc">The saved address and API key of this instance will be deleted from the app.</string>
 </resources>

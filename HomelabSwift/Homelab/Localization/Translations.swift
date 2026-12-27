@@ -356,6 +356,8 @@ struct Translations {
     let portainerAddInstance: String
     let portainerRemoveInstance: String
     let loginNameOptional: String
+    let portainerRemoveConfirmTitle: String
+    let portainerRemoveConfirmMessage: String
 }
 
 // MARK: - Factory
