@@ -472,7 +472,7 @@ private fun FileViewerContent(viewModel: GiteaRepoDetailViewModel, file: GiteaFi
                             }
                         } else {
                             Box(modifier = Modifier.fillMaxSize().padding(16.dp), contentAlignment = Alignment.Center) {
-                                Text(errorMsg ?: "Errore sconosciuto", color = MaterialTheme.colorScheme.error)
+                                Text(errorMsg ?: stringResource(R.string.error_unknown), color = MaterialTheme.colorScheme.error)
                             }
                         }
                     } else if (file.decodedContent != null) {

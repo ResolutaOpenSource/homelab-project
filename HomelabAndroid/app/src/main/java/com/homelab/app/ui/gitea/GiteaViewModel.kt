@@ -12,12 +12,17 @@ import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 enum class RepoSortOrder { RECENT, ALPHA }
 
 @HiltViewModel
 class GiteaViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: GiteaRepository
 ) : ViewModel() {
 
@@ -102,11 +107,11 @@ class GiteaViewModel @Inject constructor(
                     }
 
                     if (u == null && _user.value == null) {
-                        _error.value = "Impossibile recuperare il profilo utente."
+                        _error.value = context.localizedString(R.string.error_gitea_profile)
                     }
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore di connessione a Gitea"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_connection)
             } finally {
                 _isLoading.value = false
             }

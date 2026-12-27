@@ -20,10 +20,15 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 @HiltViewModel
 class PortainerViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: PortainerRepository,
     private val settingsManager: SettingsManager,
     private val servicesRepository: ServicesRepository
@@ -110,7 +115,7 @@ class PortainerViewModel @Inject constructor(
                 // A newer fetch owns the loading state now
                 throw e
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento Portainer"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_portainer_load)
                 _isLoading.value = false
             }
         }
@@ -133,7 +138,7 @@ class PortainerViewModel @Inject constructor(
             throw e
         } catch (e: Exception) {
             if (_containers.value.isEmpty()) {
-                _error.value = e.localizedMessage ?: "Errore recupero containers"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_portainer_containers)
             }
         }
     }

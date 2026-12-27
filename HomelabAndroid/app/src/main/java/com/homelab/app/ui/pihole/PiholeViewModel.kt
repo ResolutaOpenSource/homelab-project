@@ -9,10 +9,15 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 @HiltViewModel
 class PiholeViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: PiholeRepository
 ) : ViewModel() {
 
@@ -71,7 +76,7 @@ class PiholeViewModel @Inject constructor(
                 _history.value = qhDeferred.await()?.history ?: emptyList()
 
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento dati Pi-hole"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_pihole_load)
             } finally {
                 _isLoading.value = false
             }
@@ -93,7 +98,7 @@ class PiholeViewModel @Inject constructor(
                 _blocking.value = repository.getBlockingStatus()
                 _stats.value = repository.getStats()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore durante il cambio di stato"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_pihole_toggle)
             } finally {
                 _isToggling.value = false
             }
@@ -107,7 +112,7 @@ class PiholeViewModel @Inject constructor(
             try {
                 _domains.value = repository.getDomains()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento domini"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_pihole_domains)
             } finally {
                 _isLoading.value = false
             }
@@ -122,7 +127,7 @@ class PiholeViewModel @Inject constructor(
                 repository.addDomain(domain, listType)
                 _domains.value = repository.getDomains()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore aggiunta dominio"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_pihole_add_domain)
             } finally {
                 _isLoading.value = false
             }
@@ -137,7 +142,7 @@ class PiholeViewModel @Inject constructor(
                 repository.removeDomain(domain, listType)
                 _domains.value = repository.getDomains()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore rimozione dominio"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_pihole_remove_domain)
             } finally {
                 _isLoading.value = false
             }

@@ -262,4 +262,36 @@
     <string name="portainer_add_instance">Adicionar Portainer</string>
     <string name="portainer_remove_instance">Remover esta instância</string>
     <string name="login_name_optional">Nome (opcional)</string>
+
+    <!-- Previously hardcoded texts -->
+    <string name="login_subtitle">Conecte-se à sua instância</string>
+    <string name="login_url_label">URL da instância</string>
+    <string name="login_hint_portainer">Crie um token de acesso no Portainer em My account → Access tokens.</string>
+    <string name="login_hint_pihole">Use o token de API que fica em Settings → API / Web interface.</string>
+    <string name="login_hint_gitea">Se a 2FA estiver ativada, use um token de aplicativo no lugar da senha.</string>
+    <string name="error_beszel_load">Não foi possível carregar os servidores do Beszel</string>
+    <string name="error_beszel_system_details">Não foi possível carregar os detalhes do sistema</string>
+    <string name="error_pihole_load">Não foi possível carregar os dados do Pi-hole</string>
+    <string name="error_pihole_toggle">Não foi possível alterar o estado do bloqueio</string>
+    <string name="error_pihole_domains">Não foi possível carregar os domínios</string>
+    <string name="error_pihole_add_domain">Não foi possível adicionar o domínio</string>
+    <string name="error_pihole_remove_domain">Não foi possível remover o domínio</string>
+    <string name="error_portainer_load">Não foi possível carregar o Portainer</string>
+    <string name="error_portainer_containers">Não foi possível carregar os containers</string>
+    <string name="error_portainer_action">Não foi possível executar a ação</string>
+    <string name="error_portainer_details">Não foi possível carregar os detalhes</string>
+    <string name="error_portainer_logs">Não foi possível obter os logs.</string>
+    <string name="error_gitea_repo_unavailable">Não foi possível carregar o repositório.</string>
+    <string name="error_gitea_repo">Erro ao carregar o repositório</string>
+    <string name="error_gitea_file_load">Não foi possível carregar os arquivos</string>
+    <string name="error_gitea_file_open">Não foi possível abrir o arquivo</string>
+    <string name="error_gitea_commits">Não foi possível carregar os commits</string>
+    <string name="error_gitea_issues">Não foi possível carregar as issues</string>
+    <string name="error_gitea_branches">Não foi possível carregar as branches</string>
+    <string name="error_gitea_profile">Não foi possível obter o perfil do usuário.</string>
+    <string name="error_gitea_connection">Erro de conexão com o Gitea</string>
+    <string name="notif_channel_critical">Alertas críticos</string>
+    <string name="notif_channel_critical_desc">Notificações de servidores fora do ar ou com falha</string>
+    <string name="notif_channel_info">Informações gerais</string>
+    <string name="notif_channel_info_desc">Atualizações de status em segundo plano</string>
 </resources>

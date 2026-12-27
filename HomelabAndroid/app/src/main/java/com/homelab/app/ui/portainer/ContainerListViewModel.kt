@@ -9,12 +9,17 @@ import com.homelab.app.data.repository.PortainerRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 enum class ContainerFilter { ALL, RUNNING, STOPPED }
 
 @HiltViewModel
 class ContainerListViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: PortainerRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -74,7 +79,7 @@ class ContainerListViewModel @Inject constructor(
                 _containers.value = repository.getContainers(endpointId)
             } catch (e: Exception) {
                 if (_containers.value.isEmpty()) {
-                    _error.value = e.localizedMessage ?: "Errore recupero containers"
+                    _error.value = e.localizedMessage ?: context.localizedString(R.string.error_portainer_containers)
                 }
             } finally {
                 _isLoading.value = false
@@ -108,7 +113,7 @@ class ContainerListViewModel @Inject constructor(
                 }
                 fetchContainers()
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Impossibile eseguire l'azione"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_portainer_action)
             } finally {
                 _actionInProgress.value = null
             }

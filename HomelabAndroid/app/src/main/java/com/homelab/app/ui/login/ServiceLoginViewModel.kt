@@ -11,6 +11,10 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.firstOrNull
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 import com.homelab.app.data.repository.BeszelRepository
@@ -18,6 +22,7 @@ import com.homelab.app.data.repository.PiholeRepository
 
 @HiltViewModel
 class ServiceLoginViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val settingsManager: SettingsManager,
     private val portainerRepository: PortainerRepository,
     private val piholeRepository: PiholeRepository,
@@ -96,7 +101,7 @@ class ServiceLoginViewModel @Inject constructor(
                     settingsManager.saveConnection(connection)
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Unknown error occurred"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_unknown)
             } finally {
                 _isLoading.value = false
             }

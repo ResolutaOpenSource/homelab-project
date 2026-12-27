@@ -9,6 +9,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
+import android.content.Context
+import com.homelab.app.R
+import com.homelab.app.util.localizedString
+import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 enum class GiteaRepoTab { FILES, COMMITS, ISSUES, BRANCHES }
@@ -16,6 +20,7 @@ enum class GiteaViewMode { PREVIEW, CODE }
 
 @HiltViewModel
 class GiteaRepoDetailViewModel @Inject constructor(
+    @ApplicationContext private val context: Context,
     private val repository: GiteaRepository,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
@@ -84,10 +89,10 @@ class GiteaRepoDetailViewModel @Inject constructor(
                 if (_repo.value != null) {
                     fetchFiles()
                 } else {
-                    _error.value = "Impossibile caricare il repository."
+                    _error.value = context.localizedString(R.string.error_gitea_repo_unavailable)
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento repository"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_repo)
             } finally {
                 _isLoadingRepo.value = false
             }
@@ -184,7 +189,7 @@ class GiteaRepoDetailViewModel @Inject constructor(
                     _readme.value = null
                 }
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento file"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_file_load)
                 _files.value = emptyList()
             } finally {
                 _isLoadingContent.value = false
@@ -199,7 +204,7 @@ class GiteaRepoDetailViewModel @Inject constructor(
             try {
                 _viewingFile.value = repository.getFileContent(owner, repoName, path, effectiveBranch)
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore apertura file"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_file_open)
             } finally {
                 _isLoadingContent.value = false
             }
@@ -213,7 +218,7 @@ class GiteaRepoDetailViewModel @Inject constructor(
             try {
                 _commits.value = repository.getRepoCommits(owner, repoName, ref = effectiveBranch)
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento commits"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_commits)
             } finally {
                 _isLoadingContent.value = false
             }
@@ -227,7 +232,7 @@ class GiteaRepoDetailViewModel @Inject constructor(
             try {
                 _issues.value = repository.getRepoIssues(owner, repoName)
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento issues"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_issues)
             } finally {
                 _isLoadingContent.value = false
             }
@@ -241,7 +246,7 @@ class GiteaRepoDetailViewModel @Inject constructor(
             try {
                 _branches.value = repository.getRepoBranches(owner, repoName)
             } catch (e: Exception) {
-                _error.value = e.localizedMessage ?: "Errore caricamento branches"
+                _error.value = e.localizedMessage ?: context.localizedString(R.string.error_gitea_branches)
             } finally {
                 _isLoadingContent.value = false
             }

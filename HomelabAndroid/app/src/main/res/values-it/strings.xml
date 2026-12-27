@@ -259,4 +259,36 @@
     <string name="portainer_add_instance">Aggiungi Portainer</string>
     <string name="portainer_remove_instance">Rimuovi questa istanza</string>
     <string name="login_name_optional">Nome (opzionale)</string>
+
+    <!-- Previously hardcoded texts -->
+    <string name="login_subtitle">Connettiti alla tua istanza</string>
+    <string name="login_url_label">URL istanza</string>
+    <string name="login_hint_portainer">Crea un token di accesso in Portainer in My account → Access tokens.</string>
+    <string name="login_hint_pihole">Usa il token API che trovi in Settings → API / Web interface.</string>
+    <string name="login_hint_gitea">Se la 2FA è attiva, usa un token dell\'app al posto della password.</string>
+    <string name="error_beszel_load">Errore caricamento server Beszel</string>
+    <string name="error_beszel_system_details">Errore caricamento dettagli sistema</string>
+    <string name="error_pihole_load">Errore caricamento dati Pi-hole</string>
+    <string name="error_pihole_toggle">Errore durante il cambio di stato</string>
+    <string name="error_pihole_domains">Errore caricamento domini</string>
+    <string name="error_pihole_add_domain">Errore aggiunta dominio</string>
+    <string name="error_pihole_remove_domain">Errore rimozione dominio</string>
+    <string name="error_portainer_load">Errore caricamento Portainer</string>
+    <string name="error_portainer_containers">Errore recupero container</string>
+    <string name="error_portainer_action">Impossibile eseguire l\'azione</string>
+    <string name="error_portainer_details">Errore caricamento dettagli</string>
+    <string name="error_portainer_logs">Impossibile recuperare i log.</string>
+    <string name="error_gitea_repo_unavailable">Impossibile caricare il repository.</string>
+    <string name="error_gitea_repo">Errore caricamento repository</string>
+    <string name="error_gitea_file_load">Errore caricamento file</string>
+    <string name="error_gitea_file_open">Errore apertura file</string>
+    <string name="error_gitea_commits">Errore caricamento commit</string>
+    <string name="error_gitea_issues">Errore caricamento issue</string>
+    <string name="error_gitea_branches">Errore caricamento branch</string>
+    <string name="error_gitea_profile">Impossibile recuperare il profilo utente.</string>
+    <string name="error_gitea_connection">Errore di connessione a Gitea</string>
+    <string name="notif_channel_critical">Allarmi critici</string>
+    <string name="notif_channel_critical_desc">Notifiche per server down o crash</string>
+    <string name="notif_channel_info">Informazioni generali</string>
+    <string name="notif_channel_info_desc">Aggiornamenti di stato in background</string>
 </resources>

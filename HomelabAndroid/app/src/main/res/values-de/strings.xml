@@ -227,4 +227,36 @@
     <string name="portainer_add_instance">Portainer hinzufügen</string>
     <string name="portainer_remove_instance">Diese Instanz entfernen</string>
     <string name="login_name_optional">Name (optional)</string>
+
+    <!-- Previously hardcoded texts -->
+    <string name="login_subtitle">Mit deiner Instanz verbinden</string>
+    <string name="login_url_label">Instanz-URL</string>
+    <string name="login_hint_portainer">Erstelle in Portainer unter My account → Access tokens ein Zugriffstoken.</string>
+    <string name="login_hint_pihole">Verwende das API-Token unter Settings → API / Web interface.</string>
+    <string name="login_hint_gitea">Wenn 2FA aktiv ist, verwende ein App-Token statt deines Passworts.</string>
+    <string name="error_beszel_load">Beszel-Server konnten nicht geladen werden</string>
+    <string name="error_beszel_system_details">Systemdetails konnten nicht geladen werden</string>
+    <string name="error_pihole_load">Pi-hole-Daten konnten nicht geladen werden</string>
+    <string name="error_pihole_toggle">Blockierstatus konnte nicht geändert werden</string>
+    <string name="error_pihole_domains">Domains konnten nicht geladen werden</string>
+    <string name="error_pihole_add_domain">Domain konnte nicht hinzugefügt werden</string>
+    <string name="error_pihole_remove_domain">Domain konnte nicht entfernt werden</string>
+    <string name="error_portainer_load">Portainer konnte nicht geladen werden</string>
+    <string name="error_portainer_containers">Container konnten nicht geladen werden</string>
+    <string name="error_portainer_action">Aktion konnte nicht ausgeführt werden</string>
+    <string name="error_portainer_details">Details konnten nicht geladen werden</string>
+    <string name="error_portainer_logs">Logs konnten nicht abgerufen werden.</string>
+    <string name="error_gitea_repo_unavailable">Repository konnte nicht geladen werden.</string>
+    <string name="error_gitea_repo">Fehler beim Laden des Repositorys</string>
+    <string name="error_gitea_file_load">Dateien konnten nicht geladen werden</string>
+    <string name="error_gitea_file_open">Datei konnte nicht geöffnet werden</string>
+    <string name="error_gitea_commits">Commits konnten nicht geladen werden</string>
+    <string name="error_gitea_issues">Issues konnten nicht geladen werden</string>
+    <string name="error_gitea_branches">Branches konnten nicht geladen werden</string>
+    <string name="error_gitea_profile">Benutzerprofil konnte nicht abgerufen werden.</string>
+    <string name="error_gitea_connection">Verbindung zu Gitea fehlgeschlagen</string>
+    <string name="notif_channel_critical">Kritische Warnungen</string>
+    <string name="notif_channel_critical_desc">Benachrichtigungen bei ausgefallenen oder abgestürzten Servern</string>
+    <string name="notif_channel_info">Allgemeine Informationen</string>
+    <string name="notif_channel_info_desc">Statusaktualisierungen im Hintergrund</string>
 </resources>
