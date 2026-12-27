@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in -->
+    <string name="jellyfin_field_username">User name</string>
+    <string name="jellyfin_field_password">Password</string>
+
+    <!-- Home rack summary -->
+    <string name="jellyfin_glance_idle">Nobody watching</string>
+    <string name="jellyfin_glance_empty">Library is empty</string>
+    <plurals name="jellyfin_glance_watching">
+        <item quantity="one">%1$d watching now</item>
+        <item quantity="other">%1$d watching now</item>
+    </plurals>
+    <plurals name="jellyfin_count_movies">
+        <item quantity="one">%1$s movie</item>
+        <item quantity="other">%1$s movies</item>
+    </plurals>
+    <plurals name="jellyfin_count_series">
+        <item quantity="one">%1$s series</item>
+        <item quantity="other">%1$s series</item>
+    </plurals>
+    <plurals name="jellyfin_count_albums">
+        <item quantity="one">%1$s album</item>
+        <item quantity="other">%1$s albums</item>
+    </plurals>
+    <plurals name="jellyfin_count_songs">
+        <item quantity="one">%1$s song</item>
+        <item quantity="other">%1$s songs</item>
+    </plurals>
+
+    <!-- Now playing -->
+    <string name="jellyfin_now_playing">Now playing</string>
+    <string name="jellyfin_now_playing_empty">Nobody is watching right now.</string>
+    <string name="jellyfin_playing">Playing</string>
+    <string name="jellyfin_paused">Paused</string>
+    <string name="jellyfin_method_direct_play">Direct play</string>
+    <string name="jellyfin_method_direct_stream">Direct stream</string>
+    <string name="jellyfin_method_transcode">Transcoding</string>
+
+    <!-- Library totals -->
+    <string name="jellyfin_totals">Library totals</string>
+    <string name="jellyfin_movies">Movies</string>
+    <string name="jellyfin_series">Series</string>
+    <string name="jellyfin_episodes">Episodes</string>
+    <string name="jellyfin_albums">Albums</string>
+    <string name="jellyfin_songs">Songs</string>
+
+    <!-- Libraries -->
+    <string name="jellyfin_libraries">Libraries</string>
+    <string name="jellyfin_libraries_empty">This account cannot see any library.</string>
+    <string name="jellyfin_kind_movies">Movies</string>
+    <string name="jellyfin_kind_tvshows">Series</string>
+    <string name="jellyfin_kind_music">Music</string>
+    <string name="jellyfin_kind_musicvideos">Music videos</string>
+    <string name="jellyfin_kind_books">Books</string>
+    <string name="jellyfin_kind_boxsets">Collections</string>
+    <string name="jellyfin_kind_homevideos">Home videos and photos</string>
+    <string name="jellyfin_kind_playlists">Playlists</string>
+    <string name="jellyfin_kind_mixed">Mixed content</string>
+    <plurals name="jellyfin_items">
+        <item quantity="one">%1$s item</item>
+        <item quantity="other">%1$s items</item>
+    </plurals>
+    <string name="jellyfin_search_hint">Search this library</string>
+    <string name="jellyfin_search_clear">Clear search</string>
+    <string name="jellyfin_search_empty">Nothing found for “%1$s”.</string>
+    <string name="jellyfin_library_empty">This library is empty.</string>
+
+    <!-- Recently added -->
+    <string name="jellyfin_recently_added">Recently added</string>
+
+    <!-- Item detail -->
+    <string name="jellyfin_rating">Community rating</string>
+    <string name="jellyfin_runtime_hours_minutes">%1$d h %2$d min</string>
+    <string name="jellyfin_runtime_hours">%1$d h</string>
+    <string name="jellyfin_runtime_minutes">%1$d min</string>
+    <string name="jellyfin_runtime_under_minute">Under 1 min</string>
+    <string name="jellyfin_watched">Watched</string>
+    <string name="jellyfin_unwatched">Not watched</string>
+    <plurals name="jellyfin_unwatched_count">
+        <item quantity="one">%1$d episode left to watch</item>
+        <item quantity="other">%1$d episodes left to watch</item>
+    </plurals>
+    <string name="jellyfin_seasons">Seasons</string>
+    <string name="jellyfin_seasons_empty">This series has no seasons yet.</string>
+    <string name="jellyfin_season_unnamed">Season</string>
+    <string name="jellyfin_episodes_empty">This season has no episodes yet.</string>
+    <string name="jellyfin_expand">Show episodes</string>
+    <string name="jellyfin_collapse">Hide episodes</string>
+
+    <!-- Server -->
+    <string name="jellyfin_server">Server</string>
+    <string name="jellyfin_server_name">Name</string>
+    <string name="jellyfin_server_version">Version</string>
+    <string name="jellyfin_server_os">Operating system</string>
+    <string name="jellyfin_server_unknown">Could not read the server details.</string>
+    <string name="jellyfin_signed_in_as">Signed in as</string>
+    <string name="jellyfin_user_admin">%1$s (administrator)</string>
+    <string name="jellyfin_scan">Scan all libraries</string>
+    <string name="jellyfin_scan_title">Scan all libraries?</string>
+    <string name="jellyfin_scan_text">The server will look for new, changed and removed files in every library. On a large collection this can take a while and keep the server busy.</string>
+    <string name="jellyfin_scan_confirm">Start scan</string>
+    <string name="jellyfin_scan_started">Scan started. New items show up as the server finds them.</string>
+</resources>

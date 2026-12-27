@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in -->
+    <string name="gitea_field_token">Token de acesso</string>
+
+    <!-- Home summary -->
+    <plurals name="gitea_glance_repos">
+        <item quantity="one">%1$d repositório</item>
+        <item quantity="many">%1$d de repositórios</item>
+        <item quantity="other">%1$d repositórios</item>
+    </plurals>
+    <string name="gitea_glance_repos_more">%1$d+ repositórios</string>
+    <string name="gitea_glance_user">conectado como %1$s</string>
+
+    <!-- Repository list -->
+    <string name="gitea_stat_repos">Repositórios</string>
+    <string name="gitea_stat_starred">Favoritos</string>
+    <string name="gitea_stat_followers">Seguidores</string>
+    <string name="gitea_search_hint">Buscar repositórios</string>
+    <string name="gitea_search_clear">Limpar busca</string>
+    <string name="gitea_repos_empty">Nenhum repositório ainda.</string>
+    <string name="gitea_repos_no_match">Nenhum repositório corresponde à busca.</string>
+    <string name="gitea_tag_private">Privado</string>
+    <string name="gitea_tag_fork">Fork</string>
+    <string name="gitea_tag_mirror">Espelho</string>
+    <string name="gitea_tag_archived">Arquivado</string>
+    <string name="gitea_updated">Atualizado %1$s</string>
+    <string name="gitea_loading_more">Carregando mais…</string>
+    <plurals name="gitea_stars">
+        <item quantity="one">%1$d estrela</item>
+        <item quantity="many">%1$d de estrelas</item>
+        <item quantity="other">%1$d estrelas</item>
+    </plurals>
+
+    <!-- Repository -->
+    <string name="gitea_tab_files">Arquivos</string>
+    <string name="gitea_tab_commits">Commits</string>
+    <string name="gitea_tab_issues">Issues</string>
+    <string name="gitea_tab_issues_count">Issues (%1$d)</string>
+    <string name="gitea_tab_pulls">Pull requests</string>
+    <string name="gitea_tab_pulls_count">Pull requests (%1$d)</string>
+    <string name="gitea_branch">Branch</string>
+    <string name="gitea_open_browser">Abrir no navegador</string>
+    <string name="gitea_no_browser">Nenhum app conseguiu abrir este link.</string>
+    <string name="gitea_repo_empty">Este repositório está vazio.</string>
+    <string name="gitea_dir_empty">Esta pasta está vazia.</string>
+    <string name="gitea_commits_empty">Nenhum commit aqui.</string>
+    <string name="gitea_issues_empty">Nenhuma issue aberta.</string>
+    <string name="gitea_pulls_empty">Nenhum pull request aberto.</string>
+    <plurals name="gitea_comments">
+        <item quantity="one">%1$d comentário</item>
+        <item quantity="many">%1$d de comentários</item>
+        <item quantity="other">%1$d comentários</item>
+    </plurals>
+
+    <!-- File preview -->
+    <string name="gitea_file_clipped">Apenas o início deste arquivo é exibido (%1$s no total).</string>
+    <string name="gitea_file_too_large">Este arquivo é grande demais para visualizar (%1$s).</string>
+    <string name="gitea_file_binary">Este arquivo não é texto e não pode ser visualizado (%1$s).</string>
+    <string name="gitea_file_empty">Este arquivo está vazio.</string>
+    <string name="gitea_file_unavailable">Este item não pode ser visualizado aqui.</string>
+</resources>

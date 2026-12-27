@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in -->
+    <string name="beszel_field_email">E-mail</string>
+    <string name="beszel_field_password">Password</string>
+
+    <!-- Home summary -->
+    <string name="beszel_glance_up">%1$d of %2$d up</string>
+    <string name="beszel_glance_down">Down: %1$s</string>
+    <string name="beszel_glance_none">No systems</string>
+
+    <!-- List -->
+    <string name="beszel_systems">Systems</string>
+    <string name="beszel_empty">This hub has no systems yet, or this account cannot see any.</string>
+    <string name="beszel_tile_up">Up</string>
+    <string name="beszel_tile_down">Down</string>
+    <string name="beszel_tile_total">Total</string>
+    <string name="beszel_status_up">Up</string>
+    <string name="beszel_status_down">Down</string>
+    <string name="beszel_status_paused">Paused</string>
+    <string name="beszel_status_pending">Pending</string>
+    <string name="beszel_status_unknown">Unknown</string>
+    <string name="beszel_cpu">CPU</string>
+    <string name="beszel_memory">Memory</string>
+    <string name="beszel_disk">Disk</string>
+
+    <!-- Detail -->
+    <string name="beszel_uptime">Uptime</string>
+    <string name="beszel_uptime_days">%1$dd %2$dh</string>
+    <string name="beszel_uptime_hours">%1$dh %2$dmin</string>
+    <string name="beszel_uptime_minutes">%1$d min</string>
+    <string name="beszel_agent_version">Agent version</string>
+    <string name="beszel_hostname">Hostname</string>
+    <string name="beszel_kernel">Kernel</string>
+    <string name="beszel_cpu_model">Processor</string>
+    <string name="beszel_cores">Cores</string>
+    <string name="beszel_cores_threads">%1$d cores, %2$d threads</string>
+    <string name="beszel_load_average">Load average</string>
+    <string name="beszel_usage">Usage now</string>
+    <string name="beszel_used_of">%1$s of %2$s</string>
+    <string name="beszel_activity">Network and disk activity</string>
+    <string name="beszel_net_received">Network received</string>
+    <string name="beszel_net_sent">Network sent</string>
+    <string name="beszel_disk_read">Disk read</string>
+    <string name="beszel_disk_write">Disk write</string>
+    <string name="beszel_per_second">%1$s/s</string>
+    <string name="beszel_last_hour">Last hour</string>
+    <string name="beszel_chart_range">min %1$s · avg %2$s · max %3$s</string>
+    <string name="beszel_no_history">Not enough history to draw a chart yet.</string>
+    <string name="beszel_temperatures">Temperatures</string>
+    <string name="beszel_celsius">%1$s °C</string>
+    <string name="beszel_containers">Containers (%1$d)</string>
+</resources>

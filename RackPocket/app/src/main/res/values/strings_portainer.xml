@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Sign-in -->
+    <string name="portainer_field_token">API access token</string>
+
+    <!-- Home summary -->
+    <string name="portainer_glance_running">%1$d running</string>
+    <plurals name="portainer_glance_containers">
+        <item quantity="one">%1$d container</item>
+        <item quantity="other">%1$d containers</item>
+    </plurals>
+    <plurals name="portainer_glance_environments">
+        <item quantity="one">%1$d environment</item>
+        <item quantity="other">%1$d environments</item>
+    </plurals>
+
+    <!-- Environments -->
+    <string name="portainer_environments">Environments</string>
+    <string name="portainer_no_environments">This token has no access to any environment.</string>
+    <string name="portainer_env_summary">%1$d running · %2$d stopped</string>
+    <string name="portainer_env_no_snapshot">No summary yet</string>
+    <string name="portainer_env_down">Unreachable</string>
+    <string name="portainer_unsupported">Only Docker environments can be opened here.</string>
+
+    <!-- Environment overview -->
+    <string name="portainer_running">Running</string>
+    <string name="portainer_stopped">Stopped</string>
+    <string name="portainer_total">Total</string>
+    <string name="portainer_images">Images</string>
+    <string name="portainer_volumes">Volumes</string>
+    <string name="portainer_containers">Containers</string>
+    <string name="portainer_stacks">Stacks</string>
+    <string name="portainer_search">Search containers</string>
+    <string name="portainer_clear_search">Clear search</string>
+    <string name="portainer_no_containers">No containers in this environment.</string>
+    <string name="portainer_no_matches">No container matches the search.</string>
+
+    <!-- Container states -->
+    <string name="portainer_state_running">Running</string>
+    <string name="portainer_state_exited">Stopped</string>
+    <string name="portainer_state_paused">Paused</string>
+    <string name="portainer_state_restarting">Restarting</string>
+    <string name="portainer_state_created">Created</string>
+    <string name="portainer_state_dead">Dead</string>
+    <string name="portainer_state_removing">Being removed</string>
+    <string name="portainer_state_unknown">Unknown</string>
+
+    <!-- Container detail -->
+    <string name="portainer_details">Details</string>
+    <string name="portainer_image">Image</string>
+    <string name="portainer_created">Created</string>
+    <string name="portainer_container_id">ID</string>
+    <string name="portainer_command">Command</string>
+    <string name="portainer_ports">Ports</string>
+    <string name="portainer_no_ports">No ports are exposed.</string>
+    <string name="portainer_port_not_published">%1$s (not published)</string>
+    <string name="portainer_actions">Actions</string>
+    <string name="portainer_start">Start</string>
+    <string name="portainer_stop">Stop</string>
+    <string name="portainer_restart">Restart</string>
+    <string name="portainer_pause">Pause</string>
+    <string name="portainer_resume">Resume</string>
+    <string name="portainer_logs">Logs</string>
+    <string name="portainer_stop_title">Stop %1$s?</string>
+    <string name="portainer_stop_text">The container will be stopped. Anything that depends on it will stop working until you start it again.</string>
+    <string name="portainer_restart_title">Restart %1$s?</string>
+    <string name="portainer_restart_text">The container will be stopped and started again. It will be unavailable for a moment.</string>
+    <string name="portainer_action_failed">That did not work: %1$s</string>
+    <string name="portainer_container_gone">This container no longer exists.</string>
+
+    <!-- Logs -->
+    <string name="portainer_logs_subtitle">Last %1$d lines</string>
+    <string name="portainer_logs_empty">This container has not written any log lines.</string>
+
+    <!-- Stacks -->
+    <string name="portainer_no_stacks">No stacks in this environment.</string>
+    <string name="portainer_stack_active">Active</string>
+    <string name="portainer_stack_inactive">Inactive</string>
+    <string name="portainer_stack_compose">Compose</string>
+    <string name="portainer_stack_swarm">Swarm</string>
+    <string name="portainer_stack_kubernetes">Kubernetes</string>
+    <string name="portainer_stack_line">%1$s · %2$s</string>
+</resources>
